@@ -59,31 +59,34 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
   return (
     <section
       id="education"
-      className="py-16 sm:py-20 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200/80 dark:border-slate-800/80"
+      className="py-20 sm:py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200/80 dark:border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="space-y-1.5 mb-8 sm:mb-10">
+        <div className="space-y-2 mb-10 sm:mb-12">
           <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
             Education
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
             Academic Background
           </h2>
+          <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+            Formal education in computer science and foundational schooling in Mogadishu.
+          </p>
         </div>
 
-        {/* Compact Timeline */}
+        {/* Full-Width Compact Timeline */}
         {isLoading ? (
-          <div className="max-w-4xl space-y-3.5">
+          <div className="w-full space-y-4">
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-20 rounded-xl bg-slate-200/70 dark:bg-slate-800/50 animate-pulse"
+                className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/50 animate-pulse"
               />
             ))}
           </div>
         ) : (
-          <div className="max-w-4xl relative pl-6 sm:pl-7 space-y-3.5 before:content-[''] before:absolute before:left-[5px] sm:before:left-[6px] before:top-3 before:bottom-3 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
+          <div className="w-full relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-[5px] sm:before:left-[6px] before:top-4 before:bottom-4 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
             {displayList.map((item, idx) => {
               const isBachelor = isBachelorsEntry(item);
               const qualification =
@@ -97,19 +100,19 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                   {/* Timeline Node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-6 sm:-left-7 top-5 rounded-full transition-colors ${
+                    className={`absolute -left-6 sm:-left-8 top-6 rounded-full transition-colors ${
                       isBachelor
                         ? 'w-3 h-3 bg-primary-600 dark:bg-primary-500 ring-4 ring-primary-500/20'
                         : 'w-2.5 h-2.5 ml-[1px] bg-slate-300 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-900'
                     }`}
                   />
 
-                  {/* Compact Entry Card */}
+                  {/* Compact Full-Width Entry Card */}
                   <div
-                    className={`rounded-xl border transition-colors ${
+                    className={`rounded-2xl border transition-colors ${
                       isBachelor
-                        ? 'px-4 py-4 sm:px-5 sm:py-4.5 border-primary-500/35 dark:border-primary-500/35 bg-white dark:bg-slate-900/80 shadow-xs'
-                        : 'px-4 py-3 sm:px-5 sm:py-3.5 border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/40'
+                        ? 'px-5 py-4 sm:px-6 sm:py-5 border-primary-500/35 dark:border-primary-500/35 bg-white dark:bg-slate-900/80 shadow-xs'
+                        : 'px-5 py-3.5 sm:px-6 sm:py-4 border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/40'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
