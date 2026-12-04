@@ -8,6 +8,7 @@ import { AdminLayout } from '@/layouts/AdminLayout';
 
 // ─── Lazy-loaded pages for code splitting ───────────────────────────────────
 const HomePage               = lazy(() => import('@/pages/HomePage').then(m => ({ default: m.HomePage })));
+const ProjectsPage           = lazy(() => import('@/pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
 const AdminLoginPage         = lazy(() => import('@/pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage     = lazy(() => import('@/pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
 const AdminProjectsPage      = lazy(() => import('@/pages/AdminProjectsPage').then(m => ({ default: m.AdminProjectsPage })));
@@ -78,9 +79,10 @@ export const App: React.FC = () => {
           <BrowserRouter>
             <Suspense fallback={<PageLoader />}>
               <Routes>
-                {/* Public Portfolio Route */}
+                {/* Public Portfolio Routes */}
                 <Route path="/" element={<RootLayout />}>
                   <Route index element={<HomePage />} />
+                  <Route path="projects" element={<ProjectsPage />} />
                 </Route>
 
                 {/* Admin Authentication */}

@@ -12,6 +12,8 @@ import {
   X,
   Loader2,
   Upload,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { adminProjectsApi, adminMediaApi } from '@/services/api';
 import type { Project } from '@/types';
@@ -35,13 +37,18 @@ export const AdminProjectsPage: React.FC = () => {
     liveUrl: '',
     featured: false,
     published: true,
-    order: 0,
+    order: '1',
   });
 
   const { data: projects = [], isLoading } = useQuery({
     queryKey: ['admin-projects'],
     queryFn: adminProjectsApi.getAll,
   });
+
+  const parseOrder = (val: string): number => {
+    const parsed = Number(val);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
 
   // Create Mutation
   const createMutation = useMutation({
@@ -55,13 +62,16 @@ export const AdminProjectsPage: React.FC = () => {
         liveUrl: data.liveUrl,
         featured: data.featured,
         published: data.published,
-        order: Number(data.order) || 0,
+        order: parseOrder(data.order),
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-projects'] });
       queryClient.invalidateQueries({ queryKey: ['projects'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
       closeModal();
+    },
+    onError: (err: unknown) => {
+      setModalError(err instanceof Error ? err.message : 'Failed to create project.');
     },
   });
 
@@ -75,6 +85,22 @@ export const AdminProjectsPage: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
       closeModal();
     },
+    onError: (err: unknown) => {
+      setModalError(err instanceof Error ? err.message : 'Failed to update project.');
+    },
+  });
+
+  const reorderMutation = useMutation({
+    mutationFn: async (updates: Array<{ id: string; order: number }>) => {
+      await Promise.all(
+        updates.map(({ id, order }) => adminProjectsApi.update(id, { order }))
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-projects'] });
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+    },
   });
 
   // Delete Mutation
@@ -86,6 +112,12 @@ export const AdminProjectsPage: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
     },
   });
+
+  const getNextLastOrder = (): string => {
+    if (projects.length === 0) return '1';
+    const maxOrder = Math.max(...projects.map((p) => p.order ?? 0));
+    return String(maxOrder + 1);
+  };
 
   const openCreateModal = () => {
     setEditingProject(null);
@@ -99,7 +131,7 @@ export const AdminProjectsPage: React.FC = () => {
       liveUrl: '',
       featured: false,
       published: true,
-      order: projects.length + 1,
+      order: getNextLastOrder(),
     });
     setIsModalOpen(true);
   };
@@ -116,7 +148,7 @@ export const AdminProjectsPage: React.FC = () => {
       liveUrl: p.liveUrl || '',
       featured: p.featured,
       published: p.published,
-      order: p.order,
+      order: String(p.order ?? 0),
     });
     setIsModalOpen(true);
   };
@@ -158,11 +190,33 @@ export const AdminProjectsPage: React.FC = () => {
           liveUrl: formData.liveUrl,
           featured: formData.featured,
           published: formData.published,
-          order: Number(formData.order) || 0,
+          order: parseOrder(formData.order),
         },
       });
     } else {
       createMutation.mutate(formData);
+    }
+  };
+
+  const sortedProjects = [...projects].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+  const moveProject = (index: number, direction: 'up' | 'down') => {
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= sortedProjects.length) return;
+
+    const current = sortedProjects[index];
+    const neighbor = sortedProjects[targetIndex];
+    const currentOrder = current.order ?? 0;
+    const neighborOrder = neighbor.order ?? 0;
+
+    if (currentOrder === neighborOrder) {
+      const nextOrder = direction === 'up' ? neighborOrder - 1 : neighborOrder + 1;
+      reorderMutation.mutate([{ id: current._id, order: nextOrder }]);
+    } else {
+      reorderMutation.mutate([
+        { id: current._id, order: neighborOrder },
+        { id: neighbor._id, order: currentOrder },
+      ]);
     }
   };
 
@@ -180,10 +234,11 @@ export const AdminProjectsPage: React.FC = () => {
     });
   };
 
-  const filtered = projects.filter((p) =>
+  const filtered = sortedProjects.filter((p) =>
     p.title.toLowerCase().includes(search.toLowerCase()) ||
     p.technologies.some((t) => t.toLowerCase().includes(search.toLowerCase()))
   );
+  const canReorder = search.trim() === '';
 
   return (
     <div className="space-y-6 max-w-7xl">
@@ -241,6 +296,7 @@ export const AdminProjectsPage: React.FC = () => {
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
                 <tr>
+                  <th className="px-4 py-4">Order</th>
                   <th className="px-6 py-4">Title & Description</th>
                   <th className="px-6 py-4">Technologies</th>
                   <th className="px-6 py-4">Featured</th>
@@ -249,8 +305,37 @@ export const AdminProjectsPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                {filtered.map((proj) => (
+                {filtered.map((proj, index) => (
                   <tr key={proj._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                    <td className="px-4 py-4 whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <span className="min-w-[2rem] text-center px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">
+                          {proj.order ?? 0}
+                        </span>
+                        {canReorder && (
+                          <div className="flex flex-col">
+                            <button
+                              type="button"
+                              onClick={() => moveProject(index, 'up')}
+                              disabled={index === 0 || reorderMutation.isPending}
+                              title="Move up"
+                              className="p-0.5 rounded text-slate-400 hover:text-primary-600 disabled:opacity-30 disabled:cursor-not-allowed"
+                            >
+                              <ArrowUp className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => moveProject(index, 'down')}
+                              disabled={index === filtered.length - 1 || reorderMutation.isPending}
+                              title="Move down"
+                              className="p-0.5 rounded text-slate-400 hover:text-primary-600 disabled:opacity-30 disabled:cursor-not-allowed"
+                            >
+                              <ArrowDown className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </td>
                     <td className="px-6 py-4 max-w-xs">
                       <div className="font-bold text-slate-900 dark:text-slate-100">
                         {proj.title}
@@ -478,10 +563,15 @@ export const AdminProjectsPage: React.FC = () => {
                   </label>
                   <input
                     type="number"
+                    step="1"
                     value={formData.order}
-                    onChange={(e) => setFormData({ ...formData, order: Number(e.target.value) })}
+                    onChange={(e) => setFormData({ ...formData, order: e.target.value })}
+                    placeholder="e.g. -2, -1, 0, 1"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                   />
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Smaller numbers show first (e.g. -2, -1, 0, 1).
+                  </p>
                 </div>
               </div>
 

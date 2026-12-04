@@ -64,11 +64,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Header */}
             <div className="space-y-2 pr-8">
-              {project.featured && (
-                <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 border border-primary-200/70 dark:border-primary-800/60">
-                  Featured
-                </span>
-              )}
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
                 {project.title}
               </h3>
