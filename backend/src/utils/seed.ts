@@ -31,27 +31,34 @@ export const seedDatabase = async () => {
     }
 
     // 2. Seed Profile
-    const profileCount = await Profile.countDocuments();
-    if (profileCount === 0) {
+    const existingProfile = await Profile.findOne();
+    if (!existingProfile) {
       await Profile.create({
         name: 'Abdalle Hussein',
         title: 'Full-Stack Developer',
         location: 'Mogadishu, Somalia',
         email: 'contact@abdalle.dev',
         about:
-          'I’m a Computer Science graduate and Full-Stack Developer focused on building practical, reliable web applications that solve real-world problems. Passionate about software architecture, clean APIs, and scalable frontends.',
+          'I am a Full-Stack Developer with over 1 year of hands-on experience building websites, management systems, and web apps with React, Node.js, and MongoDB.',
         heroImage: '',
         aboutImage: '',
         cv: '',
       });
       console.log('[SEED] Default profile initialized.');
+    } else {
+      if (!existingProfile.about.includes('1+ year') && !existingProfile.about.includes('1 year')) {
+        existingProfile.about =
+          'I am a Full-Stack Developer with over 1 year of hands-on experience building websites, management systems, and web apps with React, Node.js, and MongoDB.';
+        await existingProfile.save();
+        console.log('[SEED] Updated profile with 1+ year experience.');
+      }
     }
 
     // 3. Seed Skills
     const skillCount = await Skill.countDocuments();
     if (skillCount === 0) {
       const defaultSkills = [
-        // Frontend
+        // Frontend (7)
         { name: 'HTML', category: 'Frontend', order: 1 },
         { name: 'CSS', category: 'Frontend', order: 2 },
         { name: 'JavaScript', category: 'Frontend', order: 3 },
@@ -59,20 +66,21 @@ export const seedDatabase = async () => {
         { name: 'React', category: 'Frontend', order: 5 },
         { name: 'Next.js', category: 'Frontend', order: 6 },
         { name: 'Tailwind CSS', category: 'Frontend', order: 7 },
-        // Backend
+        // Backend (4)
         { name: 'Node.js', category: 'Backend', order: 8 },
         { name: 'Express.js', category: 'Backend', order: 9 },
         { name: 'REST APIs', category: 'Backend', order: 10 },
-        // Database
-        { name: 'MongoDB', category: 'Database', order: 11 },
-        { name: 'Mongoose', category: 'Database', order: 12 },
-        // Tools & Platforms
-        { name: 'Git', category: 'Tools & Platforms', order: 13 },
-        { name: 'GitHub', category: 'Tools & Platforms', order: 14 },
-        { name: 'VS Code', category: 'Tools & Platforms', order: 15 },
-        { name: 'Postman', category: 'Tools & Platforms', order: 16 },
-        { name: 'Vercel', category: 'Tools & Platforms', order: 17 },
-        { name: 'ImageKit', category: 'Tools & Platforms', order: 18 },
+        { name: 'Mongoose', category: 'Backend', order: 11 },
+        // Database & Backend Services (2)
+        { name: 'MongoDB', category: 'Database', order: 12 },
+        { name: 'Supabase', category: 'Database', order: 13 },
+        // Tools & Platforms (6)
+        { name: 'Git', category: 'Tools & Platforms', order: 14 },
+        { name: 'GitHub', category: 'Tools & Platforms', order: 15 },
+        { name: 'VS Code', category: 'Tools & Platforms', order: 16 },
+        { name: 'Postman', category: 'Tools & Platforms', order: 17 },
+        { name: 'Netlify', category: 'Tools & Platforms', order: 18 },
+        { name: 'ImageKit', category: 'Tools & Platforms', order: 19 },
       ];
 
       await Skill.insertMany(defaultSkills);
@@ -87,7 +95,7 @@ export const seedDatabase = async () => {
           title: 'AgriSense',
           slug: 'agrisense',
           description:
-            'Agricultural monitoring and data management platform for analyzing soil conditions, crop metrics, and yield forecasting.',
+            'A farm and crop monitoring web app that helps farmers track soil conditions, watering schedules, and harvest data.',
           technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
           githubUrl: 'https://github.com/Abdalle13/agrisense',
           liveUrl: '',
@@ -99,7 +107,7 @@ export const seedDatabase = async () => {
           title: 'Al-Hikma School Management System',
           slug: 'al-hikma-school-management-system',
           description:
-            'Comprehensive academic operations platform handling student records, attendance tracking, teacher schedules, and fee records.',
+            'A complete school portal for managing student admissions, daily attendance, exam marks, teacher classes, and fee payments.',
           technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
           githubUrl: 'https://github.com/Abdalle13/al-hikma-school',
           liveUrl: '',
@@ -111,7 +119,7 @@ export const seedDatabase = async () => {
           title: 'KOBAC Electronics',
           slug: 'kobac-electronics',
           description:
-            'Electronics eCommerce and inventory system featuring product catalog filtering, order placement, and real-time stock monitoring.',
+            'An online electronics store and stock management system with product search, cart checkout, and real-time inventory tracking.',
           technologies: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
           githubUrl: 'https://github.com/Abdalle13/kobac-electronics',
           liveUrl: '',
@@ -123,7 +131,7 @@ export const seedDatabase = async () => {
           title: 'SmartClinic',
           slug: 'smartclinic',
           description:
-            'Clinical healthcare records and patient appointment booking portal with doctor schedule tracking and visit summaries.',
+            'A clinic management web app for booking patient appointments, managing doctor schedules, and storing visit records.',
           technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose'],
           githubUrl: 'https://github.com/Abdalle13/smartclinic',
           liveUrl: '',
@@ -135,7 +143,7 @@ export const seedDatabase = async () => {
           title: 'Barwaaqo Restaurant Management System',
           slug: 'barwaaqo-restaurant-management-system',
           description:
-            'End-to-end POS, kitchen order management, table tracking, and daily billing operations system.',
+            'A restaurant POS and order management system covering table orders, kitchen tickets, billing, and daily sales reports.',
           technologies: ['React', 'TypeScript', 'Express.js', 'MongoDB', 'Tailwind CSS'],
           githubUrl: 'https://github.com/Abdalle13/barwaaqo-restaurant',
           liveUrl: '',
@@ -159,7 +167,7 @@ export const seedDatabase = async () => {
           degree: 'Primary Certificate',
           startYear: '2015',
           endYear: '2019',
-          description: 'Foundational primary education and early academic curriculum.',
+          description: 'Primary and intermediate school studies.',
           order: 1,
         },
         {
@@ -168,7 +176,7 @@ export const seedDatabase = async () => {
           degree: 'Secondary School Certificate',
           startYear: '2019',
           endYear: '2022',
-          description: 'Secondary education with high focus on mathematics and scientific foundations.',
+          description: 'Completed secondary school with a focus on mathematics and science.',
           order: 2,
         },
         {
@@ -177,7 +185,7 @@ export const seedDatabase = async () => {
           degree: 'BSc in Computer Science',
           startYear: '2022',
           endYear: '2026',
-          description: 'Core focus on software engineering, data structures, algorithms, databases, and web architectures.',
+          description: 'Studied computer science, programming, data structures, databases, and web development.',
           order: 3,
         },
       ];
@@ -193,7 +201,7 @@ export const seedDatabase = async () => {
         {
           title: 'Full-Stack Web Applications',
           description:
-            'Building scalable, high-performance web applications with modern frontend frameworks and robust backend REST APIs.',
+            'Custom web applications built from start to finish with React, TypeScript, Node.js, and MongoDB.',
           icon: 'Layers',
           order: 1,
           active: true,
@@ -201,7 +209,7 @@ export const seedDatabase = async () => {
         {
           title: 'Business Websites',
           description:
-            'Developing professional, responsive, and SEO-optimized web presences tailored to corporate identity and conversion.',
+            'Clean, mobile-friendly company websites designed to showcase your business and help customers reach you.',
           icon: 'Globe',
           order: 2,
           active: true,
@@ -209,7 +217,7 @@ export const seedDatabase = async () => {
         {
           title: 'E-commerce Applications',
           description:
-            'Designing secure e-commerce portals with catalog browsing, shopping carts, checkout workflows, and inventory tracking.',
+            'Online shops with product search, shopping carts, order management, and stock tracking.',
           icon: 'ShoppingBag',
           order: 3,
           active: true,
@@ -217,7 +225,7 @@ export const seedDatabase = async () => {
         {
           title: 'School Management Systems',
           description:
-            'Custom academic platforms streamlining student registration, gradebook management, class scheduling, and staff records.',
+            'Web portals for student registration, attendance, exam marks, class timetables, and fee tracking.',
           icon: 'GraduationCap',
           order: 4,
           active: true,
@@ -225,7 +233,7 @@ export const seedDatabase = async () => {
         {
           title: 'Restaurant Management Systems',
           description:
-            'Point of sale (POS) solutions, kitchen ticket management, table reservation, and real-time revenue reporting.',
+            'Order taking, kitchen screen updates, table tracking, billing, and daily sales summaries.',
           icon: 'UtensilsCrossed',
           order: 5,
           active: true,
@@ -242,7 +250,7 @@ export const seedDatabase = async () => {
       await SiteSetting.create({
         siteTitle: 'Abdalle Hussein | Full-Stack Developer',
         siteDescription:
-          'Personal portfolio of Abdalle Hussein, a Computer Science graduate and Full-Stack Developer based in Mogadishu, Somalia.',
+          'Personal portfolio of Abdalle Hussein, a Full-Stack Developer with 1+ year of experience based in Mogadishu, Somalia.',
         socialLinks: {
           github: 'https://github.com/Abdalle13',
           linkedin: 'https://linkedin.com',
@@ -251,9 +259,9 @@ export const seedDatabase = async () => {
         },
         contactEmail: 'contact@abdalle.dev',
         footerText: '© Abdalle Hussein. All rights reserved.',
-        seoTitle: 'Abdalle Hussein | Full-Stack Developer Portfolio',
+        seoTitle: 'Abdalle Hussein | Full-Stack Developer',
         seoDescription:
-          'BSc in Computer Science graduate from JUST building practical, reliable full-stack web applications.',
+          'Full-Stack Developer with 1+ year of experience building websites, management systems, and web apps in Mogadishu, Somalia.',
       });
       console.log('[SEED] Default site settings initialized.');
     }

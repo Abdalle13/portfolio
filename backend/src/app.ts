@@ -13,6 +13,7 @@ import { errorHandler } from './middleware/errorHandler';
 
 export const createApp = (): Application => {
   const app = express();
+  app.set('trust proxy', 1);
 
   // 1. Security Headers via Helmet (with CSP tuned for portfolio SPA)
   app.use(

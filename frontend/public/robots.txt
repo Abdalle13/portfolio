@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin
 
-Sitemap: https://abdalle.dev/sitemap.xml
+Sitemap: https://abdalle-portfolio.netlify.app/sitemap.xml

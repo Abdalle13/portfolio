@@ -39,6 +39,7 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
     setAuthCookie(res, token);
 
     return sendSuccess(res, 200, 'Logged in successfully.', {
+      token,
       admin: {
         id: admin._id.toString(),
         name: admin.name,

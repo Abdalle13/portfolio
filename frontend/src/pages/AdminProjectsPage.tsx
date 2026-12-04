@@ -23,6 +23,7 @@ export const AdminProjectsPage: React.FC = () => {
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [modalError, setModalError] = useState('');
 
   // Form State
   const [formData, setFormData] = useState({
@@ -88,6 +89,7 @@ export const AdminProjectsPage: React.FC = () => {
 
   const openCreateModal = () => {
     setEditingProject(null);
+    setModalError('');
     setFormData({
       title: '',
       description: '',
@@ -104,6 +106,7 @@ export const AdminProjectsPage: React.FC = () => {
 
   const openEditModal = (p: Project) => {
     setEditingProject(p);
+    setModalError('');
     setFormData({
       title: p.title,
       description: p.description,
@@ -121,6 +124,7 @@ export const AdminProjectsPage: React.FC = () => {
   const closeModal = () => {
     setIsModalOpen(false);
     setEditingProject(null);
+    setModalError('');
   };
 
   const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,13 +132,15 @@ export const AdminProjectsPage: React.FC = () => {
     if (!file) return;
 
     try {
+      setModalError('');
       setIsUploading(true);
       const uploaded = await adminMediaApi.upload(file, '/portfolio/projects');
       setFormData((prev) => ({ ...prev, image: uploaded.url }));
-    } catch (err: any) {
-      alert(err.message || 'Image upload failed.');
+    } catch (err: unknown) {
+      setModalError(err instanceof Error ? err.message : 'Image upload failed.');
     } finally {
       setIsUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -350,6 +356,11 @@ export const AdminProjectsPage: React.FC = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {modalError && (
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300">
+                  {modalError}
+                </div>
+              )}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Project Title *

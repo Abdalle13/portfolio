@@ -1,7 +1,13 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUp, Github, Linkedin, Instagram, Video, Mail, MapPin } from 'lucide-react';
+import { ArrowUp, Mail, MapPin } from 'lucide-react';
 import { settingsApi, profileApi } from '@/services/api';
+import {
+  GitHubColorIcon,
+  LinkedInColorIcon,
+  InstagramColorIcon,
+  TikTokColorIcon,
+} from '@/components/ui/SocialIcons';
 
 const quickLinks = [
   { name: 'Home', href: '#home' },
@@ -32,14 +38,14 @@ export const Footer: React.FC = () => {
   const location = profile?.location || 'Mogadishu, Somalia';
   const bio =
     settings?.footerText ||
-    'Computer Science graduate and Full-Stack Developer focused on building practical, reliable web applications that solve real-world problems.';
+    'Full-Stack Developer with 1+ year of experience building websites and web applications in Mogadishu, Somalia.';
   const authorName = profile?.name || 'Abdalle Hussein';
 
   const socialLinks = [
-    { name: 'GitHub', href: settings?.socialLinks?.github || 'https://github.com/Abdalle13', icon: Github },
-    { name: 'LinkedIn', href: settings?.socialLinks?.linkedin || 'https://linkedin.com', icon: Linkedin },
-    { name: 'Instagram', href: settings?.socialLinks?.instagram || 'https://instagram.com', icon: Instagram },
-    { name: 'TikTok', href: settings?.socialLinks?.tiktok || 'https://tiktok.com', icon: Video },
+    { name: 'GitHub', href: settings?.socialLinks?.github || 'https://github.com/Abdalle13', icon: GitHubColorIcon },
+    { name: 'LinkedIn', href: settings?.socialLinks?.linkedin || 'https://linkedin.com', icon: LinkedInColorIcon },
+    { name: 'Instagram', href: settings?.socialLinks?.instagram || 'https://instagram.com', icon: InstagramColorIcon },
+    { name: 'TikTok', href: settings?.socialLinks?.tiktok || 'https://tiktok.com', icon: TikTokColorIcon },
   ];
 
   return (
@@ -105,9 +111,9 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:border-primary-500/50 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all duration-200"
+                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white hover:border-primary-500/50 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-5 h-5" />
                   </a>
                 );
               })}

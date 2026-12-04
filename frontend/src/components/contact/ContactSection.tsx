@@ -56,13 +56,13 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
           className="text-center space-y-3 mb-10"
         >
           <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
-            Get in Touch
+            Contact
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
-            Send a Message
+            Let&apos;s Work Together
           </h2>
           <p className="text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
-            Have an upcoming project, engineering opportunity, or technical question? Send me a message and I&apos;ll get back to you promptly.
+            Need a website, web app, or management system? Send me a message below and I&apos;ll reply as soon as I can.
           </p>
         </motion.div>
 
@@ -89,10 +89,10 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                 </div>
                 <div className="space-y-1.5">
                   <h3 className="font-bold text-xl text-emerald-900 dark:text-emerald-100">
-                    Message Delivered!
+                    Message Sent!
                   </h3>
                   <p className="text-sm text-emerald-700 dark:text-emerald-300 max-w-md mx-auto">
-                    Thank you for reaching out. Your note has been received and stored securely. I will respond to your email as soon as possible.
+                    Thanks for reaching out. I got your message and will reply to your email soon.
                   </p>
                 </div>
                 <button
@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                     maxLength={5000}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your project, timeline, or requirements..."
+                    placeholder="Write a short note about what you want to build..."
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none"
                   />
                 </div>

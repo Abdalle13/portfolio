@@ -44,7 +44,7 @@ const profileSchema = new Schema<IProfile>(
       type: String,
       required: [true, 'About description is required'],
       default:
-        'I am a Computer Science graduate from Jamhuriya University of Science and Technology (JUST) and a Full-Stack Developer focused on building practical, reliable web applications that solve real-world problems.',
+        'I am a Full-Stack Developer with over 1 year of hands-on experience building websites, management systems, and web apps with React, Node.js, and MongoDB.',
     },
     heroImage: {
       type: String,

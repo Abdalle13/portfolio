@@ -16,6 +16,28 @@ import type {
 } from '@/types';
 
 // --- Axios Instance -----------------------------------------------------------
+const AUTH_TOKEN_STORAGE_KEY = 'portfolio_admin_token';
+
+export const getStoredAuthToken = (): string | null => {
+  try {
+    return sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+export const setStoredAuthToken = (token: string | null): void => {
+  try {
+    if (token) {
+      sessionStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+    } else {
+      sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+};
+
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
   withCredentials: true,
@@ -24,6 +46,29 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+// Attach Bearer token fallback (needed for cross-site Netlify -> Vercel requests)
+// and let FormData set its own multipart boundary header
+api.interceptors.request.use((config) => {
+  const token = getStoredAuthToken();
+  if (token && !config.headers.Authorization) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  if (config.data instanceof FormData) {
+    delete config.headers['Content-Type'];
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 401) {
+      setStoredAuthToken(null);
+    }
+    return Promise.reject(error);
+  }
+);
 
 // --- Error helper ------------------------------------------------------------
 function extractMessage(err: unknown): string {
@@ -39,8 +84,15 @@ function extractMessage(err: unknown): string {
 export const authApi = {
   login: async (credentials: LoginCredentials): Promise<Admin> => {
     try {
-      const { data } = await api.post<ApiResponse<Admin>>('/auth/login', credentials);
-      return data.data!;
+      const { data } = await api.post<ApiResponse<{ admin: Admin; token?: string } | Admin>>(
+        '/auth/login',
+        credentials
+      );
+      const payload = data.data as { admin?: Admin; token?: string } & Partial<Admin>;
+      if (payload?.token) {
+        setStoredAuthToken(payload.token);
+      }
+      return (payload?.admin ?? payload) as Admin;
     } catch (err) {
       throw new Error(extractMessage(err));
     }
@@ -51,12 +103,15 @@ export const authApi = {
       await api.post('/auth/logout');
     } catch {
       // ignore
+    } finally {
+      setStoredAuthToken(null);
     }
   },
 
   getMe: async (): Promise<Admin> => {
-    const { data } = await api.get<ApiResponse<Admin>>('/auth/me');
-    return data.data!;
+    const { data } = await api.get<ApiResponse<{ admin: Admin } | Admin>>('/auth/me');
+    const payload = data.data as { admin?: Admin } & Partial<Admin>;
+    return (payload?.admin ?? payload) as Admin;
   },
 };
 
@@ -75,12 +130,8 @@ export const profileApi = {
 // --- Public: Projects --------------------------------------------------------
 export const projectsApi = {
   getAll: async (): Promise<Project[]> => {
-    try {
-      const { data } = await api.get<ApiResponse<Project[]>>('/projects');
-      return data.data ?? [];
-    } catch {
-      return [];
-    }
+    const { data } = await api.get<ApiResponse<Project[]>>('/projects');
+    return data.data ?? [];
   },
 
   getBySlug: async (slug: string): Promise<Project | null> => {
@@ -316,16 +367,16 @@ export const adminMediaApi = {
   },
 
   upload: async (file: File, folder?: string): Promise<MediaAsset> => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (folder) formData.append('folder', folder);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      if (folder) formData.append('folder', folder);
 
-    const { data } = await api.post<ApiResponse<MediaAsset>>('/admin/media/upload', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return data.data!;
+      const { data } = await api.post<ApiResponse<MediaAsset>>('/admin/media/upload', formData);
+      return data.data!;
+    } catch (err) {
+      throw new Error(extractMessage(err));
+    }
   },
 
   delete: async (fileId: string): Promise<void> => {

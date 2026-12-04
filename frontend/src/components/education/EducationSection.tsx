@@ -17,7 +17,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
       degree: 'Computer Science',
       startYear: '2022',
       endYear: '2026',
-      description: 'Comprehensive study of computer systems, software engineering principles, algorithms, distributed architectures, database design, and object-oriented programming in Mogadishu, Somalia.',
+      description: 'Studied computer science, programming, data structures, databases, and web development in Mogadishu, Somalia.',
       order: 1,
       createdAt: '',
       updatedAt: '',
@@ -29,7 +29,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
       degree: 'Secondary School Certificate',
       startYear: '2019',
       endYear: '2022',
-      description: 'Secondary education with core concentrations in mathematics, physical sciences, and introductory computing.',
+      description: 'Completed secondary school with a focus on mathematics and science.',
       order: 2,
       createdAt: '',
       updatedAt: '',
@@ -41,7 +41,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
       degree: 'Primary Education Certificate',
       startYear: '2015',
       endYear: '2019',
-      description: 'Foundational primary and intermediate education fostering early interest in science, logic, and mathematics.',
+      description: 'Primary and intermediate school studies.',
       order: 3,
       createdAt: '',
       updatedAt: '',
@@ -62,13 +62,13 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
           className="space-y-2 mb-12 sm:mb-16"
         >
           <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
-            Academic Background
+            Education
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
-            Education & Milestones
+            Academic Background
           </h2>
           <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl">
-            Strong theoretical computer science foundation paired with continuous practical modern software engineering training.
+            My formal education in computer science alongside hands-on web development practice.
           </p>
         </motion.div>
 
@@ -129,11 +129,11 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                   <div className="flex items-center space-x-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
                     <span className="flex items-center gap-1.5">
                       <Award className="w-4 h-4 text-emerald-500" />
-                      <span>Verified Academic Credential</span>
+                      <span>Completed</span>
                     </span>
                     <span className="flex items-center gap-1.5">
                       <BookOpen className="w-4 h-4 text-primary-500" />
-                      <span>Curriculum Verified</span>
+                      <span>Mogadishu, Somalia</span>
                     </span>
                   </div>
                 </motion.div>

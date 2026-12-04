@@ -1,30 +1,34 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { FolderGit2 } from 'lucide-react';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
-import { Sparkles, FolderGit2 } from 'lucide-react';
 import type { Project } from '@/types';
 
 interface ProjectsSectionProps {
   projects: Project[];
   isLoading: boolean;
+  isError?: boolean;
 }
 
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, isLoading }) => {
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  projects,
+  isLoading,
+  isError = false,
+}) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState<'all' | 'featured'>('all');
 
-  // Fallback demo projects strictly aligned with MongoDB seed records
   const defaultProjects: Project[] = [
     {
       _id: '1',
       title: 'AgriSense',
       slug: 'agrisense',
-      description: 'An IoT and data-driven agricultural monitoring and management system designed for farmers to optimize irrigation and crop yield.',
+      description:
+        'Agricultural monitoring web application for tracking soil conditions, irrigation schedules, and crop data.',
       image: '',
-      technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Chart.js'],
+      technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
       githubUrl: 'https://github.com/Abdalle13/agrisense',
-      liveUrl: 'https://agrisense-demo.abdalle.dev',
+      liveUrl: '',
       featured: true,
       published: true,
       order: 1,
@@ -35,11 +39,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, isLo
       _id: '2',
       title: 'Al-Hikma School Management System',
       slug: 'al-hikma-school-management',
-      description: 'Comprehensive academic administration portal facilitating student enrollments, attendance tracking, grading, and automated fee statements.',
+      description:
+        'School management portal for handling student records, attendance, grading, class schedules, and fee tracking.',
       image: '',
-      technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'JWT'],
+      technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
       githubUrl: 'https://github.com/Abdalle13/al-hikma-sms',
-      liveUrl: 'https://alhikma-sms.abdalle.dev',
+      liveUrl: '',
       featured: true,
       published: true,
       order: 2,
@@ -50,12 +55,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, isLo
       _id: '3',
       title: 'KOBAC Electronics',
       slug: 'kobac-electronics',
-      description: 'High-performance e-commerce catalog and point-of-sale management system for consumer electronics with real-time inventory reconciliation.',
+      description:
+        'E-commerce storefront and inventory management app with product filtering, cart checkout, and stock tracking.',
       image: '',
-      technologies: ['React', 'TypeScript', 'Express', 'MongoDB', 'REST APIs'],
+      technologies: ['React', 'TypeScript', 'Express.js', 'MongoDB', 'REST APIs'],
       githubUrl: 'https://github.com/Abdalle13/kobac-electronics',
-      liveUrl: 'https://kobac-demo.abdalle.dev',
-      featured: true,
+      liveUrl: '',
+      featured: false,
       published: true,
       order: 3,
       createdAt: '',
@@ -65,12 +71,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, isLo
       _id: '4',
       title: 'SmartClinic',
       slug: 'smartclinic',
-      description: 'Clinical operations and outpatient management software enabling doctor scheduling, patient electronic health records, and prescription tracking.',
+      description:
+        'Clinic management web app for booking patient appointments, managing doctor schedules, and storing visit records.',
       image: '',
-      technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
+      technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
       githubUrl: 'https://github.com/Abdalle13/smartclinic',
       liveUrl: '',
-      featured: true,
+      featured: false,
       published: true,
       order: 4,
       createdAt: '',
@@ -80,9 +87,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, isLo
       _id: '5',
       title: 'Barwaaqo Restaurant Management System',
       slug: 'barwaaqo-restaurant-management',
-      description: 'Full-featured hospitality solution powering point of sale (POS), kitchen order display, table reservations, and daily revenue reporting.',
+      description:
+        'Restaurant POS and order management app for table orders, kitchen tickets, billing, and daily sales summaries.',
       image: '',
-      technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
+      technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
       githubUrl: 'https://github.com/Abdalle13/barwaaqo-rms',
       liveUrl: '',
       featured: false,
@@ -93,76 +101,73 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, isLo
     },
   ];
 
-  const sourceProjects = projects.length > 0 ? projects : defaultProjects;
+  const sourceProjects = isError && projects.length === 0 ? defaultProjects : projects;
   const filteredProjects =
     filter === 'featured'
       ? sourceProjects.filter((p) => p.featured)
       : sourceProjects;
 
   return (
-    <section id="projects" className="py-20 sm:py-28 relative">
+    <section id="projects" className="py-20 sm:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 sm:mb-16 gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-2"
-          >
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 sm:mb-12 gap-6">
+          <div className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
-              Selected Portfolio
+              Projects
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
-              Featured Systems & Applications
+              Recent Projects
             </h2>
-            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl">
-              Production-focused web software built with modular architectures, responsive user interfaces, and robust APIs.
+            <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              Full-stack web applications and management systems built across school, retail, healthcare, and hospitality domains.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm shrink-0">
+          {/* Filter Toggle */}
+          <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 shrink-0 self-start md:self-auto">
             <button
+              type="button"
               onClick={() => setFilter('all')}
-              className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                 filter === 'all'
-                  ? 'bg-primary-600 text-white shadow-sm'
+                  ? 'bg-primary-600 text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
-              All Projects ({sourceProjects.length})
+              All ({sourceProjects.length})
             </button>
             <button
+              type="button"
               onClick={() => setFilter('featured')}
-              className={`inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                 filter === 'featured'
-                  ? 'bg-primary-600 text-white shadow-sm'
+                  ? 'bg-primary-600 text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Featured Only</span>
+              Featured
             </button>
           </div>
         </div>
 
         {/* Loading Skeleton */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-96 rounded-3xl bg-slate-200/80 dark:bg-slate-800/60 animate-pulse" />
+              <div key={i} className="h-96 rounded-2xl bg-slate-200/70 dark:bg-slate-800/50 animate-pulse" />
             ))}
           </div>
         ) : filteredProjects.length === 0 ? (
-          <div className="text-center py-16 border border-dashed border-slate-300 dark:border-slate-800 rounded-3xl p-8 space-y-3">
+          <div className="text-center py-16 border border-dashed border-slate-300 dark:border-slate-800 rounded-2xl p-8 space-y-3">
             <FolderGit2 className="w-10 h-10 text-slate-400 mx-auto" />
             <h3 className="font-bold text-slate-800 dark:text-slate-200">No projects found</h3>
-            <p className="text-xs text-slate-400">Try switching your filter to see all projects.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Try switching to All to view every project.
+            </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {filteredProjects.map((project) => (
               <ProjectCard
                 key={project._id || project.slug}

@@ -27,7 +27,7 @@ export const HomePage: React.FC = () => {
     queryFn: settingsApi.get,
   });
 
-  const { data: projects = [], isLoading: projectsLoading } = useQuery({
+  const { data: projects = [], isLoading: projectsLoading, isError: projectsError } = useQuery({
     queryKey: ['projects'],
     queryFn: projectsApi.getAll,
   });
@@ -88,6 +88,7 @@ export const HomePage: React.FC = () => {
       <ProjectsSection
         projects={projects}
         isLoading={projectsLoading}
+        isError={projectsError}
       />
 
       {/* 5. Education Milestone Timeline */}

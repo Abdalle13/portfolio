@@ -12,7 +12,11 @@ The project consists of a high-performance modern public portfolio website and a
 ---
 
 ## Current Development Phase
-**Phase 16: Deployment Configuration — COMPLETE (Ready to Deploy)**
+**Phase 16: Deployment — COMPLETE & LIVE IN PRODUCTION 🚀**
+- **Public Portfolio (Netlify):** https://abdalle-portfolio.netlify.app/
+- **Backend API (Vercel):** https://portfolio-flame-eight-x65samjymi.vercel.app/
+- **Database (MongoDB Atlas):** Production Cluster M0 Connected & Seeded
+- **Admin Dashboard:** https://abdalle-portfolio.netlify.app/admin/login
 
 
 ## Completed Phases
