@@ -2,7 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, Mail } from 'lucide-react';
 import type { Profile } from '@/types';
-import aboutImageFallback from '@/assets/about-image1.png';
+import aboutImageFallback from '@/assets/about-image1.jpg';
+import { getResponsiveImageProps } from '@/utils/image';
 
 interface AboutSectionProps {
   profile: Profile | null;
@@ -10,6 +11,11 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
   const displayImage = profile?.aboutImage || aboutImageFallback;
+  const aboutImageProps = getResponsiveImageProps(
+    displayImage,
+    [360, 560, 780],
+    '(max-width: 639px) 280px, (max-width: 1023px) 340px, 390px'
+  );
   const configuredEmail = profile?.email?.trim();
   const hasConfiguredEmail = Boolean(configuredEmail && configuredEmail !== 'contact@abdalle.dev');
 
@@ -28,12 +34,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-[340px] sm:max-w-[390px]"
+              className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[390px]"
             >
               <div className="aspect-[4/5] w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/50 shadow-xl">
                 <img
-                  src={displayImage}
+                  {...aboutImageProps}
                   alt={profile?.name || 'Abdalle Hussein'}
+                  width={780}
+                  height={936}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-bottom"
                 />
               </div>

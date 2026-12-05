@@ -4,6 +4,7 @@ import { ArrowRight, Download, GraduationCap, Briefcase } from 'lucide-react';
 import type { Profile, SiteSetting } from '@/types';
 import heroImageFallback from '@/assets/hero-image.png';
 import { GitHubColorIcon, LinkedInColorIcon } from '@/components/ui/SocialIcons';
+import { getResponsiveImageProps } from '@/utils/image';
 
 interface HeroSectionProps {
   profile: Profile | null;
@@ -17,6 +18,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
   const heroDescription =
     "I'm a Computer Science graduate and Full-Stack Developer interested in building practical web applications that solve real-world problems. I enjoy developing user-friendly interfaces, building backend systems, and creating reliable software solutions.";
   const cvUrl = profile?.cv || '';
+  const heroImageProps = getResponsiveImageProps(
+    profile?.heroImage || heroImageFallback,
+    [360, 540, 720],
+    '(max-width: 639px) 220px, (max-width: 1023px) 300px, 360px'
+  );
 
   const socialLinks = settings?.socialLinks || {
     github: 'https://github.com/Abdalle13',
@@ -169,22 +175,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
-              className="relative isolate w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[360px] flex items-end justify-center"
+              className="relative isolate w-full max-w-[220px] sm:max-w-[300px] lg:max-w-[360px] flex items-end justify-center"
             >
               {/* Restrained radial studio glow */}
               <div
                 aria-hidden="true"
-                className="hidden dark:block absolute top-[18%] left-1/2 -translate-x-1/2 w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,rgba(37,99,235,0.08)_48%,transparent_72%)] blur-2xl pointer-events-none z-0"
+                className="hidden dark:block absolute top-[18%] left-1/2 -translate-x-1/2 w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,rgba(37,99,235,0.08)_48%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
               />
               <div
                 aria-hidden="true"
-                className="block dark:hidden absolute top-[18%] left-1/2 -translate-x-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.08)_0%,rgba(148,163,184,0.08)_50%,transparent_72%)] blur-2xl pointer-events-none z-0"
+                className="block dark:hidden absolute top-[18%] left-1/2 -translate-x-1/2 w-[210px] h-[210px] sm:w-[300px] sm:h-[300px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.08)_0%,rgba(148,163,184,0.08)_50%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
               />
 
               {/* Portrait cutout with clean bottom fade */}
               <img
-                src={profile?.heroImage || heroImageFallback}
+                {...heroImageProps}
                 alt={name}
+                width={724}
+                height={1280}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="relative z-10 w-full h-auto block -mt-[12%] select-none [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] drop-shadow-[0_12px_24px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_14px_28px_rgba(15,23,42,0.35)]"
               />
             </motion.div>

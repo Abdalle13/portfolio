@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 import type { Project } from '@/types';
+import { getResponsiveImageProps } from '@/utils/image';
 
 interface ProjectCardProps {
   project: Project;
@@ -10,7 +11,20 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) => {
   const [imageError, setImageError] = useState(false);
-  const hasImage = Boolean(project.image?.trim()) && !imageError;
+
+  useEffect(() => {
+    setImageError(false);
+  }, [project.image]);
+
+  const rawImage = project.image?.trim() || '';
+  const hasImage = Boolean(rawImage) && !imageError;
+  const screenshotProps = hasImage
+    ? getResponsiveImageProps(
+        rawImage,
+        [480, 720, 960],
+        '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw'
+      )
+    : null;
   const hasGithub = Boolean(project.githubUrl?.trim());
   const hasLiveUrl = Boolean(project.liveUrl?.trim());
 
@@ -45,11 +59,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) 
     >
       {/* Project Screenshot or Minimal Placeholder */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800">
-        {hasImage ? (
+        {hasImage && screenshotProps ? (
           <img
-            src={project.image}
+            {...screenshotProps}
             alt={`${project.title} screenshot`}
+            width={800}
+            height={450}
             loading="lazy"
+            decoding="async"
             onError={() => setImageError(true)}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
