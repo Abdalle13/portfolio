@@ -36,16 +36,18 @@ export const Footer: React.FC = () => {
 
   const contactEmail = settings?.contactEmail || profile?.email || 'contact@abdalle.dev';
   const location = profile?.location || 'Mogadishu, Somalia';
-  const bio =
-    settings?.footerText ||
-    'Full-Stack Developer with 1+ year of experience building websites and web applications in Mogadishu, Somalia.';
+  const defaultBio =
+    'Full-Stack Developer building websites, management systems, and web applications in Mogadishu, Somalia.';
+  const rawFooterText = settings?.footerText?.trim() || '';
+  const isCopyrightNotice = /©|copyright|all rights reserved/i.test(rawFooterText);
+  const bio = rawFooterText && !isCopyrightNotice ? rawFooterText : defaultBio;
   const authorName = profile?.name || 'Abdalle Hussein';
 
   const socialLinks = [
-    { name: 'GitHub', href: settings?.socialLinks?.github || 'https://github.com/Abdalle13', icon: GitHubColorIcon },
-    { name: 'LinkedIn', href: settings?.socialLinks?.linkedin || 'https://linkedin.com', icon: LinkedInColorIcon },
-    { name: 'Instagram', href: settings?.socialLinks?.instagram || 'https://instagram.com', icon: InstagramColorIcon },
-    { name: 'TikTok', href: settings?.socialLinks?.tiktok || 'https://tiktok.com', icon: TikTokColorIcon },
+    { name: 'GitHub', href: settings?.socialLinks?.github?.trim() || 'https://github.com/Abdalle13', icon: GitHubColorIcon },
+    { name: 'LinkedIn', href: settings?.socialLinks?.linkedin?.trim() || 'https://linkedin.com', icon: LinkedInColorIcon },
+    { name: 'Instagram', href: settings?.socialLinks?.instagram?.trim() || 'https://instagram.com', icon: InstagramColorIcon },
+    { name: 'TikTok', href: settings?.socialLinks?.tiktok?.trim() || 'https://tiktok.com', icon: TikTokColorIcon },
   ];
 
   return (
@@ -120,6 +122,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center space-x-2 px-3.5 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
             >
@@ -130,11 +133,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-500 space-y-4 sm:space-y-0">
+        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center sm:justify-start text-xs text-slate-500 dark:text-slate-500">
           <p>© {new Date().getFullYear()} {authorName}. All rights reserved.</p>
-          <div className="flex items-center space-x-6">
-            <span>Built with React, TypeScript & Tailwind CSS</span>
-          </div>
         </div>
       </div>
     </footer>

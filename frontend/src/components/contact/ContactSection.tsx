@@ -37,12 +37,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [selectedService, setSelectedService] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    email?: string;
+    message?: string;
+  }>({});
 
   useEffect(() => {
     if (inquirySelection?.title) {
       setSelectedService(inquirySelection.title);
       setStatus('idle');
       setErrorMessage('');
+      setFieldErrors({});
     }
   }, [inquirySelection]);
 
@@ -67,6 +73,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setFormData({ name: '', email: '', message: '', website: '' });
       setSelectedService('');
       setErrorMessage('');
+      setFieldErrors({});
     },
     onError: (err: Error) => {
       setStatus('error');
@@ -76,20 +83,56 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setStatus('error');
-      setErrorMessage('Please fill in all required fields before sending.');
-      return;
+    if (mutation.isPending) return;
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+    const nextFieldErrors: { name?: string; email?: string; message?: string } = {};
+
+    if (!trimmedName) {
+      nextFieldErrors.name = 'Please provide your name.';
+    } else if (trimmedName.length > 100) {
+      nextFieldErrors.name = 'Name must be under 100 characters.';
     }
 
-    const trimmedMessage = formData.message.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextFieldErrors.email = 'Please provide a valid email address.';
+    } else if (trimmedEmail.length > 254) {
+      nextFieldErrors.email = 'Email address is too long.';
+    }
+
+    if (trimmedMessage.length < 5) {
+      nextFieldErrors.message = 'Message must be at least 5 characters long.';
+    }
+
     const payloadMessage = selectedService
       ? `Service: ${selectedService}\n\n${trimmedMessage}`
       : trimmedMessage;
 
+    if (!nextFieldErrors.message && payloadMessage.length > 5000) {
+      nextFieldErrors.message = 'Message cannot exceed 5000 characters.';
+    }
+
+    if (Object.keys(nextFieldErrors).length > 0) {
+      setFieldErrors(nextFieldErrors);
+      setStatus('error');
+      setErrorMessage(
+        nextFieldErrors.name ||
+          nextFieldErrors.email ||
+          nextFieldErrors.message ||
+          'Please check the highlighted fields before sending.'
+      );
+      return;
+    }
+
+    setFieldErrors({});
     setStatus('idle');
+    setErrorMessage('');
     mutation.mutate({
       ...formData,
+      name: trimmedName,
+      email: trimmedEmail,
       message: payloadMessage,
     });
   };
@@ -159,12 +202,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                noValidate
                 onSubmit={handleSubmit}
                 className="space-y-6"
               >
                 {/* Error Alert */}
                 {status === 'error' && (
-                  <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs flex items-center space-x-2.5">
+                  <div
+                    role="alert"
+                    className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs flex items-center space-x-2.5"
+                  >
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMessage}</span>
                   </div>
@@ -194,10 +241,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       type="text"
                       required
                       maxLength={100}
+                      aria-invalid={Boolean(fieldErrors.name)}
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                        if (status === 'error') setStatus('idle');
+                      }}
                       placeholder="e.g. John Doe"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                      className={`w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 transition-all ${
+                        fieldErrors.name
+                          ? 'border-red-400 dark:border-red-500/80 focus:ring-red-500'
+                          : 'border-slate-200 dark:border-slate-700 focus:ring-primary-500'
+                      }`}
                     />
                   </div>
 
@@ -210,11 +266,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       id="contact-email"
                       type="email"
                       required
-                      maxLength={255}
+                      maxLength={254}
+                      aria-invalid={Boolean(fieldErrors.email)}
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value });
+                        if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                        if (status === 'error') setStatus('idle');
+                      }}
                       placeholder="e.g. john@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                      className={`w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 transition-all ${
+                        fieldErrors.email
+                          ? 'border-red-400 dark:border-red-500/80 focus:ring-red-500'
+                          : 'border-slate-200 dark:border-slate-700 focus:ring-primary-500'
+                      }`}
                     />
                   </div>
                 </div>
@@ -248,32 +313,48 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     id="contact-message"
                     rows={6}
                     required
+                    minLength={5}
                     maxLength={5000}
+                    aria-invalid={Boolean(fieldErrors.message)}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => {
+                      setFormData({ ...formData, message: e.target.value });
+                      if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
+                      if (status === 'error') setStatus('idle');
+                    }}
                     placeholder="Write a short note about what you want to build..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none"
+                    className={`w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 transition-all resize-none ${
+                      fieldErrors.message
+                        ? 'border-red-400 dark:border-red-500/80 focus:ring-red-500'
+                        : 'border-slate-200 dark:border-slate-700 focus:ring-primary-500'
+                    }`}
                   />
                 </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={mutation.isPending}
-                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 shadow-md shadow-primary-500/20 hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                >
-                  {mutation.isPending ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      <span>Sending message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Message</span>
-                      <Send className="w-4 h-4 ml-2" />
-                    </>
-                  )}
-                </button>
+                {/* Submit Button & Privacy Note */}
+                <div className="space-y-3">
+                  <button
+                    type="submit"
+                    disabled={mutation.isPending}
+                    className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 shadow-md shadow-primary-500/20 hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  >
+                    {mutation.isPending ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        <span>Sending message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <Send className="w-4 h-4 ml-2" />
+                      </>
+                    )}
+                  </button>
+
+                  <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+                    Your details are only used to reply to your inquiry and are never shared.
+                  </p>
+                </div>
               </motion.form>
             )}
           </AnimatePresence>
