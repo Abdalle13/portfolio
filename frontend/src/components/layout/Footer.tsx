@@ -103,7 +103,7 @@ export const Footer: React.FC = () => {
           {/* Social Presence & Actions */}
           <div>
             <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-200 uppercase tracking-wider mb-4">
-              Connect
+              Social Media
             </h3>
             <div className="flex flex-wrap gap-2.5 mb-6">
               {socialLinks.map((social) => {

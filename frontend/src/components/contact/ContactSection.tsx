@@ -85,7 +85,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     },
     onError: (err: Error) => {
       setStatus('error');
-      setErrorMessage(err.message || 'Failed to deliver message. Please try again or reach out directly.');
+      setErrorMessage(
+        err.message || `Failed to deliver message. Please try again or email ${displayEmail} directly.`
+      );
     },
   });
 
@@ -163,14 +165,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             Let&apos;s Work Together
           </h2>
           <p className="text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
-            Need a website, web app, or management system? Send me a message below or email me directly at{' '}
-            <a
-              href={`mailto:${displayEmail}`}
-              className="font-medium text-primary-600 dark:text-primary-400 hover:underline"
-            >
-              {displayEmail}
-            </a>
-            .
+            Need a website, web app, or management system? Send me a message below and I&apos;ll reply as soon as I can.
           </p>
         </motion.div>
 
