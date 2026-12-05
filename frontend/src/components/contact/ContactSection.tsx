@@ -12,9 +12,12 @@ export interface ServiceInquirySelection {
 
 interface ContactSectionProps {
   profile?: Profile | null;
+  contactEmail?: string;
   services?: Service[];
   inquirySelection?: ServiceInquirySelection | null;
 }
+
+const REAL_CONTACT_EMAIL = 'abdullahihusein103@gmail.com';
 
 const DEFAULT_SERVICE_OPTIONS = [
   'Full-Stack Web Applications',
@@ -25,9 +28,14 @@ const DEFAULT_SERVICE_OPTIONS = [
 ];
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
+  profile = null,
+  contactEmail,
   services = [],
   inquirySelection = null,
 }) => {
+  const rawEmail = contactEmail?.trim() || profile?.email?.trim() || '';
+  const displayEmail =
+    rawEmail && rawEmail !== 'contact@abdalle.dev' ? rawEmail : REAL_CONTACT_EMAIL;
   const [formData, setFormData] = useState<MessageFormData>({
     name: '',
     email: '',
@@ -155,7 +163,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             Let&apos;s Work Together
           </h2>
           <p className="text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
-            Need a website, web app, or management system? Send me a message below and I&apos;ll reply as soon as I can.
+            Need a website, web app, or management system? Send me a message below or email me directly at{' '}
+            <a
+              href={`mailto:${displayEmail}`}
+              className="font-medium text-primary-600 dark:text-primary-400 hover:underline"
+            >
+              {displayEmail}
+            </a>
+            .
           </p>
         </motion.div>
 

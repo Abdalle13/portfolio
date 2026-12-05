@@ -128,16 +128,18 @@ export const createPublicMessage = async (req: Request, res: Response): Promise<
       status: 'unread',
     });
 
-    // Dispatch email notification asynchronously (non-blocking)
-    sendContactNotification({
-      id: newMessage._id.toString(),
-      name: newMessage.name,
-      email: newMessage.email,
-      message: newMessage.message,
-      createdAt: newMessage.createdAt,
-    }).catch((err) => {
+    // Dispatch email notification before returning response (prevents serverless early exit)
+    try {
+      await sendContactNotification({
+        id: newMessage._id.toString(),
+        name: newMessage.name,
+        email: newMessage.email,
+        message: newMessage.message,
+        createdAt: newMessage.createdAt,
+      });
+    } catch (err) {
       console.error('[Message Controller] Error dispatching mail notification:', err);
-    });
+    }
 
     return sendSuccess(res, 201, 'Your message has been received! Thank you for reaching out.', {
       id: newMessage._id,

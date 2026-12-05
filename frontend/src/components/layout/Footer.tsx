@@ -34,7 +34,9 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const contactEmail = settings?.contactEmail || profile?.email || 'contact@abdalle.dev';
+  const realEmail = 'abdullahihusein103@gmail.com';
+  const rawEmail = settings?.contactEmail?.trim() || profile?.email?.trim() || '';
+  const contactEmail = rawEmail && rawEmail !== 'contact@abdalle.dev' ? rawEmail : realEmail;
   const location = profile?.location || 'Mogadishu, Somalia';
   const defaultBio =
     'Full-Stack Developer building websites, management systems, and web applications in Mogadishu, Somalia.';
@@ -133,7 +135,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center sm:justify-start text-xs text-slate-500 dark:text-slate-500">
+        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-500">
           <p>© {new Date().getFullYear()} {authorName}. All rights reserved.</p>
         </div>
       </div>

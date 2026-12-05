@@ -42,7 +42,7 @@ const siteSettingSchema = new Schema<ISiteSetting>(
     },
     contactEmail: {
       type: String,
-      default: 'contact@abdalle.dev',
+      default: 'abdullahihusein103@gmail.com',
       trim: true,
     },
     footerText: {

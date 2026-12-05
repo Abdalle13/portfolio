@@ -37,7 +37,7 @@ export const seedDatabase = async () => {
         name: 'Abdalle Hussein',
         title: 'Full-Stack Developer',
         location: 'Mogadishu, Somalia',
-        email: 'contact@abdalle.dev',
+        email: 'abdullahihusein103@gmail.com',
         about:
           'I am a Full-Stack Developer with over 1 year of hands-on experience building websites, management systems, and web apps with React, Node.js, and MongoDB.',
         heroImage: '',
@@ -257,7 +257,7 @@ export const seedDatabase = async () => {
           instagram: 'https://instagram.com',
           tiktok: 'https://tiktok.com',
         },
-        contactEmail: 'contact@abdalle.dev',
+        contactEmail: 'abdullahihusein103@gmail.com',
         footerText: '© Abdalle Hussein. All rights reserved.',
         seoTitle: 'Abdalle Hussein | Full-Stack Developer',
         seoDescription:

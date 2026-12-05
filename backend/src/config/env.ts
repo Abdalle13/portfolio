@@ -26,6 +26,6 @@ export const env = {
   SMTP_USER: process.env.SMTP_USER || '',
   SMTP_PASS: process.env.SMTP_PASS || '',
   SMTP_FROM: process.env.SMTP_FROM || 'Portfolio Notifications <noreply@example.com>',
-  NOTIFICATION_EMAIL: process.env.NOTIFICATION_EMAIL || 'contact@abdalle.dev',
+  NOTIFICATION_EMAIL: process.env.NOTIFICATION_EMAIL || 'abdullahihusein103@gmail.com',
   isProduction: process.env.NODE_ENV === 'production',
 };

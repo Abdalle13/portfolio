@@ -38,7 +38,7 @@ const profileSchema = new Schema<IProfile>(
       required: [true, 'Profile email is required'],
       lowercase: true,
       trim: true,
-      default: 'contact@abdalle.dev',
+      default: 'abdullahihusein103@gmail.com',
     },
     about: {
       type: String,
