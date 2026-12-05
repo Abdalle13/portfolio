@@ -8,6 +8,9 @@ interface EducationSectionProps {
   isLoading: boolean;
 }
 
+const BACHELOR_SUMMARY =
+  'Focus on software engineering, algorithms, databases, and web development.';
+
 const FALLBACK_EDUCATION: Education[] = [
   {
     _id: '1',
@@ -40,7 +43,7 @@ const FALLBACK_EDUCATION: Education[] = [
     degree: 'BSc in Computer Science',
     startYear: '2022',
     endYear: '2026',
-    description: 'Software engineering, data structures, databases, and web development.',
+    description: BACHELOR_SUMMARY,
     order: 3,
     createdAt: '',
     updatedAt: '',
@@ -93,7 +96,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
             ))}
           </div>
         ) : (
-          <div className="w-full relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-[5px] sm:before:left-[6px] before:top-4 before:bottom-4 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
+          <div className="w-full relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-[5px] sm:before:left-[6px] before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-300/80 dark:before:bg-slate-700/80">
             {displayList.map((item, idx) => {
               const isBachelor = isBachelorsEntry(item);
               const qualification =
@@ -114,10 +117,10 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                   {/* Timeline Node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-6 sm:-left-8 top-7 rounded-full transition-colors ${
+                    className={`absolute -left-6 sm:-left-8 rounded-full transition-colors ${
                       isBachelor
-                        ? 'w-3 h-3 bg-primary-600 dark:bg-primary-500 ring-4 ring-primary-500/20'
-                        : 'w-2.5 h-2.5 ml-[1px] bg-slate-300 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-900'
+                        ? 'top-7 w-3 h-3 sm:ml-[1px] bg-primary-600 dark:bg-primary-500 ring-4 ring-primary-500/20'
+                        : 'top-[22px] w-2.5 h-2.5 ml-[1px] sm:ml-[2px] bg-slate-300 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-900'
                     }`}
                   />
 
@@ -128,7 +131,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                     className={`rounded-2xl border transition-colors ${
                       isBachelor
                         ? 'px-6 py-5 sm:px-7 sm:py-6 border-primary-500/35 dark:border-primary-500/35 bg-white dark:bg-slate-900/80 shadow-xs'
-                        : 'px-6 py-5 sm:px-7 sm:py-5 border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/40'
+                        : 'px-6 py-3.5 sm:px-7 sm:py-4 border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/40'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
@@ -167,9 +170,11 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                           {item.institution}
                         </p>
 
-                        {isBachelor && item.description && (
+                        {isBachelor && (
                           <p className="text-xs text-slate-500 dark:text-slate-400 pt-1 line-clamp-1">
-                            {item.description}
+                            {!item.description || /core focus on software engineering/i.test(item.description)
+                              ? BACHELOR_SUMMARY
+                              : item.description}
                           </p>
                         )}
                       </div>
