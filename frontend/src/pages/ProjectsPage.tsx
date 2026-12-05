@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
 import { ArrowLeft, FolderGit2 } from 'lucide-react';
 import { projectsApi } from '@/services/api';
 import { ProjectCard } from '@/components/projects/ProjectCard';
@@ -24,7 +25,12 @@ export const ProjectsPage: React.FC = () => {
     <main id="main-content" role="main" className="pt-28 pb-20 sm:pt-32 sm:pb-24 min-h-[80vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Link & Page Header */}
-        <div className="space-y-4 mb-10 sm:mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="space-y-4 mb-10 sm:mb-12"
+        >
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -41,7 +47,7 @@ export const ProjectsPage: React.FC = () => {
               Full-stack web applications and management systems I&apos;ve built.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
         {isLoading ? (
@@ -63,10 +69,11 @@ export const ProjectsPage: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {allProjects.map((project) => (
+            {allProjects.map((project, idx) => (
               <ProjectCard
                 key={project._id || project.slug}
                 project={project}
+                index={idx}
               />
             ))}
           </div>

@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 import type { Project } from '@/types';
 
 interface ProjectCardProps {
   project: Project;
+  index?: number;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) => {
   const [imageError, setImageError] = useState(false);
   const hasImage = Boolean(project.image?.trim()) && !imageError;
   const hasGithub = Boolean(project.githubUrl?.trim());
@@ -26,13 +28,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   };
 
   return (
-    <article
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.08 }}
+      whileHover={{ y: -4 }}
       onClick={hasLiveUrl ? openLiveDemo : undefined}
       onKeyDown={handleCardKeyDown}
       tabIndex={hasLiveUrl ? 0 : undefined}
       role={hasLiveUrl ? 'link' : undefined}
       aria-label={hasLiveUrl ? `Open live demo for ${project.title}` : undefined}
-      className={`group flex flex-col h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 overflow-hidden shadow-sm hover:shadow-md hover:border-primary-500/40 dark:hover:border-primary-500/40 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+      className={`group flex flex-col h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 overflow-hidden shadow-sm hover:shadow-md hover:border-primary-500/40 dark:hover:border-primary-500/40 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
         hasLiveUrl ? 'cursor-pointer' : ''
       }`}
     >
@@ -108,6 +115,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           </div>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 };

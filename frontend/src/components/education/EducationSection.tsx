@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import type { Education } from '@/types';
 
@@ -59,11 +60,17 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
   return (
     <section
       id="education"
-      className="py-20 sm:py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200/80 dark:border-slate-800/80"
+      className="lg:min-h-[calc(100vh-5rem)] flex flex-col justify-center py-20 sm:py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200/80 dark:border-slate-800/80"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="space-y-2 mb-10 sm:mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="space-y-2 mb-10 sm:mb-12"
+        >
           <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
             Education
           </span>
@@ -73,11 +80,11 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
           <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
             Formal education in computer science and foundational schooling in Mogadishu.
           </p>
-        </div>
+        </motion.div>
 
         {/* Full-Width Compact Timeline */}
         {isLoading ? (
-          <div className="w-full space-y-4">
+          <div className="w-full space-y-5">
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
@@ -86,7 +93,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
             ))}
           </div>
         ) : (
-          <div className="w-full relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-[5px] sm:before:left-[6px] before:top-4 before:bottom-4 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
+          <div className="w-full relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-[5px] sm:before:left-[6px] before:top-4 before:bottom-4 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
             {displayList.map((item, idx) => {
               const isBachelor = isBachelorsEntry(item);
               const qualification =
@@ -96,11 +103,18 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
               const levelLabel = isBachelor ? "Bachelor's Degree" : item.level;
 
               return (
-                <div key={item._id || idx} className="relative">
+                <motion.div
+                  key={item._id || idx}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  className="relative"
+                >
                   {/* Timeline Node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-6 sm:-left-8 top-6 rounded-full transition-colors ${
+                    className={`absolute -left-6 sm:-left-8 top-7 rounded-full transition-colors ${
                       isBachelor
                         ? 'w-3 h-3 bg-primary-600 dark:bg-primary-500 ring-4 ring-primary-500/20'
                         : 'w-2.5 h-2.5 ml-[1px] bg-slate-300 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-900'
@@ -108,11 +122,13 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                   />
 
                   {/* Compact Full-Width Entry Card */}
-                  <div
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    transition={{ duration: 0.2 }}
                     className={`rounded-2xl border transition-colors ${
                       isBachelor
-                        ? 'px-5 py-4 sm:px-6 sm:py-5 border-primary-500/35 dark:border-primary-500/35 bg-white dark:bg-slate-900/80 shadow-xs'
-                        : 'px-5 py-3.5 sm:px-6 sm:py-4 border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/40'
+                        ? 'px-6 py-5 sm:px-7 sm:py-6 border-primary-500/35 dark:border-primary-500/35 bg-white dark:bg-slate-900/80 shadow-xs'
+                        : 'px-6 py-5 sm:px-7 sm:py-5 border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/40'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
@@ -173,8 +189,8 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education, i
                         </span>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
               );
             })}
           </div>

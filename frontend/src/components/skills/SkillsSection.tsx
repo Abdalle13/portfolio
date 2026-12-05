@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Layout, Server, Database, Wrench } from 'lucide-react';
 import type { Skill } from '@/types';
 import { TechIcon } from './TechIcons';
@@ -126,7 +127,13 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isLoading 
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="space-y-2 mb-10 sm:mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="space-y-2 mb-10 sm:mb-12"
+        >
           <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
             Skills
           </span>
@@ -136,7 +143,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isLoading 
           <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
             Technologies and tools I use to build modern web applications, develop backend systems, and manage software projects.
           </p>
-        </div>
+        </motion.div>
 
         {/* 2x2 Compact Category Grid */}
         {isLoading ? (
@@ -150,13 +157,18 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isLoading 
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {CATEGORY_CONFIGS.map((cat) => {
+            {CATEGORY_CONFIGS.map((cat, idx) => {
               const Icon = cat.icon;
               const items = groupedSkills[cat.id];
 
               return (
-                <div
+                <motion.div
                   key={cat.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  whileHover={{ y: -3 }}
                   className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 shadow-sm"
                 >
                   {/* Category Header */}
@@ -188,7 +200,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isLoading 
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

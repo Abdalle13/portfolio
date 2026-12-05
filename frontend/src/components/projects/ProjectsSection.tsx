@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, FolderGit2 } from 'lucide-react';
 import { ProjectCard } from './ProjectCard';
 import { FALLBACK_PROJECTS } from './fallbackProjects';
@@ -29,7 +30,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     <section id="projects" className="py-20 sm:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 sm:mb-12 gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 sm:mb-12 gap-6"
+        >
           <div className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
               Projects
@@ -51,7 +58,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <ArrowRight className="w-4 h-4" />
             </Link>
           )}
-        </div>
+        </motion.div>
 
         {/* Loading Skeleton */}
         {isLoading ? (
@@ -73,10 +80,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {homeProjects.map((project) => (
+            {homeProjects.map((project, idx) => (
               <ProjectCard
                 key={project._id || project.slug}
                 project={project}
+                index={idx}
               />
             ))}
           </div>

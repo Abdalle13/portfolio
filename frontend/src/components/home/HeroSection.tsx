@@ -161,12 +161,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
 
           {/* Right Column: Portrait with Subtle Studio Backdrop */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.15, ease: 'easeOut' }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative isolate w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[360px] flex items-end justify-center">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="relative isolate w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[360px] flex items-end justify-center"
+            >
               {/* Restrained radial studio glow */}
               <div
                 aria-hidden="true"
@@ -183,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
                 alt={name}
                 className="relative z-10 w-full h-auto block -mt-[12%] select-none [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] drop-shadow-[0_12px_24px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_14px_28px_rgba(15,23,42,0.35)]"
               />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

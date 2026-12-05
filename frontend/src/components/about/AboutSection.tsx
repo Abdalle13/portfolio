@@ -21,11 +21,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 flex justify-center lg:justify-start"
           >
-            <div className="relative w-full max-w-[340px] sm:max-w-[390px]">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full max-w-[340px] sm:max-w-[390px]"
+            >
               <div className="aspect-[4/5] w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/50 shadow-xl">
                 <img
                   src={displayImage}
@@ -33,14 +37,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                   className="w-full h-full object-cover object-bottom"
                 />
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right Column: Narrative */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-7 space-y-6"
           >

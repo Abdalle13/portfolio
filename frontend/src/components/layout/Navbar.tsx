@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -65,7 +66,10 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm'
@@ -100,13 +104,20 @@ export const Navbar: React.FC = () => {
                     handleNavClick(item.href);
                   }}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`relative px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40'
+                      ? 'text-primary-600 dark:text-primary-400'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100/60 dark:hover:bg-slate-800/50'
                   }`}
                 >
-                  {item.name}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-primary-50 dark:bg-primary-950/50 -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{item.name}</span>
                 </a>
               );
             })}
@@ -172,50 +183,56 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-menu"
-          className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-xl transition-all"
-        >
-          <nav className="px-4 pt-2 pb-6 space-y-1" aria-label="Mobile navigation">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1);
-              return (
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="md:hidden overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-xl"
+          >
+            <nav className="px-4 pt-2 pb-6 space-y-1" aria-label="Mobile navigation">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href.substring(1);
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`block px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                      isActive
+                        ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    {item.name}
+                  </a>
+                );
+              })}
+
+              <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800">
                 <a
-                  key={item.name}
-                  href={item.href}
+                  href="#contact"
                   onClick={(e) => {
                     e.preventDefault();
-                    handleNavClick(item.href);
+                    handleNavClick('#contact');
                   }}
-                  aria-current={isActive ? 'location' : undefined}
-                  className={`block px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
-                    isActive
-                      ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
+                  className="w-full flex items-center justify-center px-4 py-2.5 text-base font-medium rounded-xl text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm"
                 >
-                  {item.name}
+                  <span>Let's Talk</span>
+                  <ArrowUpRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
                 </a>
-              );
-            })}
-
-            <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick('#contact');
-                }}
-                className="w-full flex items-center justify-center px-4 py-2.5 text-base font-medium rounded-xl text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm"
-              >
-                <span>Let's Talk</span>
-                <ArrowUpRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
-    </header>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
