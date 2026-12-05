@@ -20,21 +20,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
   const hasConfiguredEmail = Boolean(configuredEmail && configuredEmail !== 'contact@abdalle.dev');
 
   return (
-    <section id="about" className="py-20 sm:py-28 relative">
+    <section id="about" className="py-12 sm:py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left Column: Profile Photograph */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
+          {/* Left Column (Desktop) / Below Text (Mobile): Profile Photograph */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-5 flex justify-center lg:justify-start"
+            className="order-2 lg:order-1 lg:col-span-5 flex justify-center lg:justify-start"
           >
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[390px]"
+              className="relative w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[390px]"
             >
               <div className="aspect-[4/5] w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/50 shadow-xl">
                 <img
@@ -44,19 +44,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                   height={936}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-bottom"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Narrative */}
+          {/* Right Column (Desktop) / First (Mobile): Narrative */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-7 space-y-6"
+            className="order-1 lg:order-2 lg:col-span-7 space-y-5 sm:space-y-6"
           >
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight">
               About Me

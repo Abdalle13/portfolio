@@ -50,15 +50,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
   };
 
   return (
-    <section id="home" className="relative pt-24 sm:pt-28 lg:pt-32 pb-14 sm:pb-16 overflow-hidden">
+    <section id="home" className="relative pt-20 sm:pt-28 lg:pt-32 pb-8 sm:pb-12 lg:pb-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           {/* Left Column: Identity, Role, Education & Actions */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 space-y-5 text-left"
+            className="lg:col-span-7 space-y-4 sm:space-y-5 text-left"
           >
             {/* Headline */}
             <motion.div variants={itemVariants} className="space-y-2">
@@ -175,16 +175,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
-              className="relative isolate w-full max-w-[220px] sm:max-w-[300px] lg:max-w-[360px] flex items-end justify-center"
+              className="relative isolate w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[360px] flex items-end justify-center"
             >
               {/* Restrained radial studio glow */}
               <div
                 aria-hidden="true"
-                className="hidden dark:block absolute top-[18%] left-1/2 -translate-x-1/2 w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,rgba(37,99,235,0.08)_48%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
+                className="hidden dark:block absolute top-[14%] lg:top-[18%] left-1/2 -translate-x-1/2 w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[340px] lg:h-[340px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,rgba(37,99,235,0.08)_48%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
               />
               <div
                 aria-hidden="true"
-                className="block dark:hidden absolute top-[18%] left-1/2 -translate-x-1/2 w-[210px] h-[210px] sm:w-[300px] sm:h-[300px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.08)_0%,rgba(148,163,184,0.08)_50%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
+                className="block dark:hidden absolute top-[14%] lg:top-[18%] left-1/2 -translate-x-1/2 w-[210px] h-[210px] sm:w-[260px] sm:h-[260px] lg:w-[320px] lg:h-[320px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.08)_0%,rgba(148,163,184,0.08)_50%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
               />
 
               {/* Portrait cutout with clean bottom fade */}
@@ -196,7 +196,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="relative z-10 w-full h-auto block -mt-[12%] select-none [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] drop-shadow-[0_12px_24px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_14px_28px_rgba(15,23,42,0.35)]"
+                className="relative z-10 w-full h-[270px] sm:h-[340px] lg:h-auto object-cover object-top lg:object-contain block mt-0 lg:-mt-[12%] select-none [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] lg:[mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] lg:[-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] drop-shadow-[0_12px_24px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_14px_28px_rgba(15,23,42,0.35)]"
               />
             </motion.div>
           </motion.div>

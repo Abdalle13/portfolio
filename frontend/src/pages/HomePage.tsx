@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
 
 
   return (
-    <main id="main-content" role="main" className="space-y-4">
+    <main id="main-content" role="main" className="lg:space-y-4">
       {/* 1. Hero Section */}
       <HeroSection
         profile={profile}
