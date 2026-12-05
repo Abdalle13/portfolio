@@ -1,29 +1,71 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMutation } from '@tanstack/react-query';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { contactApi } from '@/services/api';
-import type { MessageFormData, Profile } from '@/types';
+import type { MessageFormData, Profile, Service } from '@/types';
+
+export interface ServiceInquirySelection {
+  title: string;
+  nonce: number;
+}
 
 interface ContactSectionProps {
   profile?: Profile | null;
+  services?: Service[];
+  inquirySelection?: ServiceInquirySelection | null;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = () => {
+const DEFAULT_SERVICE_OPTIONS = [
+  'Full-Stack Web Applications',
+  'Business Websites',
+  'E-commerce Applications',
+  'School Management Systems',
+  'Restaurant Management Systems',
+];
+
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  services = [],
+  inquirySelection = null,
+}) => {
   const [formData, setFormData] = useState<MessageFormData>({
     name: '',
     email: '',
     message: '',
     website: '', // Honeypot field
   });
+  const [selectedService, setSelectedService] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    if (inquirySelection?.title) {
+      setSelectedService(inquirySelection.title);
+      setStatus('idle');
+      setErrorMessage('');
+    }
+  }, [inquirySelection]);
+
+  const serviceOptions = useMemo(() => {
+    const titles =
+      services.length > 0
+        ? [...services]
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+            .map((s) => s.title)
+        : DEFAULT_SERVICE_OPTIONS;
+
+    if (selectedService && !titles.includes(selectedService)) {
+      return [...titles, selectedService];
+    }
+    return titles;
+  }, [services, selectedService]);
 
   const mutation = useMutation({
     mutationFn: contactApi.send,
     onSuccess: () => {
       setStatus('success');
       setFormData({ name: '', email: '', message: '', website: '' });
+      setSelectedService('');
       setErrorMessage('');
     },
     onError: (err: Error) => {
@@ -40,12 +82,20 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
       return;
     }
 
+    const trimmedMessage = formData.message.trim();
+    const payloadMessage = selectedService
+      ? `Service: ${selectedService}\n\n${trimmedMessage}`
+      : trimmedMessage;
+
     setStatus('idle');
-    mutation.mutate(formData);
+    mutation.mutate({
+      ...formData,
+      message: payloadMessage,
+    });
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 relative">
+    <section id="contact" className="py-20 sm:py-28 relative scroll-mt-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -167,6 +217,26 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
                     />
                   </div>
+                </div>
+
+                {/* Service Interest */}
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-service" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Service <span className="text-slate-400 dark:text-slate-500 font-normal">(Optional)</span>
+                  </label>
+                  <select
+                    id="contact-service"
+                    value={selectedService}
+                    onChange={(e) => setSelectedService(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                  >
+                    <option value="">General Inquiry</option>
+                    {serviceOptions.map((title) => (
+                      <option key={title} value={title}>
+                        {title}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Message */}

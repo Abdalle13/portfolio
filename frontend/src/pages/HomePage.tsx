@@ -14,9 +14,10 @@ import { SkillsSection } from '@/components/skills/SkillsSection';
 import { ProjectsSection } from '@/components/projects/ProjectsSection';
 import { EducationSection } from '@/components/education/EducationSection';
 import { ServicesSection } from '@/components/services/ServicesSection';
-import { ContactSection } from '@/components/contact/ContactSection';
+import { ContactSection, type ServiceInquirySelection } from '@/components/contact/ContactSection';
 
 export const HomePage: React.FC = () => {
+  const [inquirySelection, setInquirySelection] = React.useState<ServiceInquirySelection | null>(null);
   const { data: profile = null, isLoading: profileLoading } = useQuery({
     queryKey: ['profile'],
     queryFn: profileApi.get,
@@ -101,10 +102,20 @@ export const HomePage: React.FC = () => {
       <ServicesSection
         services={services}
         isLoading={servicesLoading}
+        onInquire={(serviceTitle) =>
+          setInquirySelection((prev) => ({
+            title: serviceTitle,
+            nonce: (prev?.nonce ?? 0) + 1,
+          }))
+        }
       />
 
       {/* 7. Contact Inquiries */}
-      <ContactSection profile={profile} />
+      <ContactSection
+        profile={profile}
+        services={services}
+        inquirySelection={inquirySelection}
+      />
     </main>
   );
 };
