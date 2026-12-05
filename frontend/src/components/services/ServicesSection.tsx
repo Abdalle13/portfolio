@@ -49,21 +49,21 @@ const REFINED_DESCRIPTIONS: Record<string, string> = {
   'Full-Stack Web Applications':
     'Custom web applications built from frontend to database using React, TypeScript, Node.js, and MongoDB.',
   'Business Websites':
-    'Clean, responsive company websites designed to present your business clearly and help customers reach you.',
+    'Responsive company websites designed to present your services clearly and make it easy for customers to reach you.',
   'E-commerce Applications':
-    'Online stores with product listings, search, shopping carts, checkout, and straightforward stock management.',
+    'Online stores featuring product listings, search, shopping carts, checkout, and inventory tracking.',
   'E-commerce Websites':
-    'Online stores with product listings, search, shopping carts, checkout, and straightforward stock management.',
+    'Online stores featuring product listings, search, shopping carts, checkout, and inventory tracking.',
   'School Management Systems':
-    'Web portals for managing student registration, attendance, exam marks, class schedules, and staff records.',
+    'Web portals for managing student registration, attendance, exam records, class schedules, and staff details.',
   'Restaurant Management Systems':
-    'Point-of-sale and order tools covering table service, kitchen tickets, billing, and daily sales summaries.',
+    'Point-of-sale and order tools for handling table service, kitchen tickets, billing, and daily sales summaries.',
   'Restaurant Management & POS':
-    'Point-of-sale and order tools covering table service, kitchen tickets, billing, and daily sales summaries.',
+    'Point-of-sale and order tools for handling table service, kitchen tickets, billing, and daily sales summaries.',
 };
 
 const LEGACY_DESCRIPTION_PATTERNS =
-  /scalable,\s*high-performance|corporate identity and conversion|catalog browsing,\s*shopping carts|streamlining student registration|real-time revenue reporting|custom web applications built from start|clean,\s*mobile-friendly company websites|online shops with product search|web portals for student registration|order taking,\s*kitchen screen/i;
+  /scalable,\s*high-performance|corporate identity and conversion|catalog browsing,\s*shopping carts|streamlining student registration|real-time revenue reporting|custom web applications built from start|clean,\s*mobile-friendly company websites|clean,\s*responsive company websites|online shops with product search|online stores with product listings|web portals for student registration|web portals for managing student registration|order taking,\s*kitchen screen|point-of-sale and order tools covering/i;
 
 function getServiceDescription(service: Service): string {
   const refined = REFINED_DESCRIPTIONS[service.title];
@@ -146,22 +146,22 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   const clientBenefits = [
     {
       title: 'Clear Communication',
-      desc: 'Regular progress updates and fast replies so you always know where your project stands.',
+      desc: 'Regular progress updates and timely replies so you always know how your project is moving forward.',
       icon: Clock,
     },
     {
       title: 'Clean, Readable Code',
-      desc: 'Built properly with TypeScript and organized files so future updates are easy.',
+      desc: 'Structured with TypeScript and organized modules so your application remains easy to maintain and update.',
       icon: CheckCircle2,
     },
     {
       title: 'Safe & Protected',
-      desc: 'Proper password hashing, secure login sessions, and protected forms out of the box.',
+      desc: 'Built with server-side input validation, form spam protection, and authentication checks where protected access is needed.',
       icon: ShieldCheck,
     },
     {
       title: 'Support After Launch',
-      desc: 'I help you get comfortable using the system and stay available for fixes or new features.',
+      desc: 'Guidance during setup and launch, with ongoing availability for bug fixes or follow-up improvements.',
       icon: Headphones,
     },
   ];
@@ -266,7 +266,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               What You Can Expect
             </h3>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Simple process, honest updates, and reliable results.
+              A straightforward workflow focused on clear updates and dependable delivery.
             </p>
           </div>
 
