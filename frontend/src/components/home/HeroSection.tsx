@@ -20,8 +20,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
   const cvUrl = profile?.cv || '';
   const heroImageProps = getResponsiveImageProps(
     profile?.heroImage || heroImageFallback,
-    [360, 540, 720],
-    '(max-width: 639px) 220px, (max-width: 1023px) 300px, 360px'
+    [320, 480, 720],
+    '(max-width: 639px) 220px, (max-width: 1023px) 280px, 340px'
   );
 
   const socialLinks = settings?.socialLinks || {
@@ -165,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
             )}
           </motion.div>
 
-          {/* Right Column: Portrait with Subtle Studio Backdrop */}
+          {/* Right Column: Circular Profile Portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -175,29 +175,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
-              className="relative isolate w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[360px] flex items-end justify-center"
+              className="w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[340px]"
             >
-              {/* Restrained radial studio glow */}
-              <div
-                aria-hidden="true"
-                className="hidden dark:block absolute top-[14%] lg:top-[18%] left-1/2 -translate-x-1/2 w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[340px] lg:h-[340px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,rgba(37,99,235,0.08)_48%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
-              />
-              <div
-                aria-hidden="true"
-                className="block dark:hidden absolute top-[14%] lg:top-[18%] left-1/2 -translate-x-1/2 w-[210px] h-[210px] sm:w-[260px] sm:h-[260px] lg:w-[320px] lg:h-[320px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.08)_0%,rgba(148,163,184,0.08)_50%,transparent_72%)] blur-xl sm:blur-2xl pointer-events-none z-0"
-              />
-
-              {/* Portrait cutout with clean bottom fade */}
-              <img
-                {...heroImageProps}
-                alt={name}
-                width={724}
-                height={1280}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="relative z-10 w-full h-[270px] sm:h-[340px] lg:h-auto object-cover object-top lg:object-contain block mt-0 lg:-mt-[12%] select-none [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] lg:[mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] lg:[-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] drop-shadow-[0_12px_24px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_14px_28px_rgba(15,23,42,0.35)]"
-              />
+              <div className="aspect-square w-full rounded-full overflow-hidden border-2 border-primary-600/20 dark:border-primary-400/25 bg-slate-100 dark:bg-slate-800/75 shadow-lg shadow-primary-600/10 dark:shadow-primary-950/40">
+                <img
+                  {...heroImageProps}
+                  alt={name}
+                  width={724}
+                  height={1280}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-top select-none"
+                />
+              </div>
             </motion.div>
           </motion.div>
         </div>
