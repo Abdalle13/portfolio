@@ -12,9 +12,18 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://abdalle-portfolio.netlify.app/" />
 
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <!-- Theme Color (defaults to Light Mode, synced by ThemeContext) -->
+    <meta name="theme-color" content="#f8fafc" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio_theme_preference');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

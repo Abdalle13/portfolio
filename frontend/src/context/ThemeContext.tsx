@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
   theme: Theme;
@@ -10,21 +10,34 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const THEME_STORAGE_KEY = 'portfolio_theme';
+export const THEME_STORAGE_KEY = 'portfolio_theme_preference';
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    // 1. Check localStorage
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+export function getInitialTheme(storage?: Pick<Storage, 'getItem'> | null): Theme {
+  try {
+    const savedTheme = storage?.getItem(THEME_STORAGE_KEY);
     if (savedTheme === 'light' || savedTheme === 'dark') {
       return savedTheme;
     }
-    // 2. Fall back to system preference
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
+  } catch {
+    // Ignore storage access errors (e.g. private browsing restrictions)
+  }
+  return 'light';
+}
+
+function persistThemePreference(nextTheme: Theme): void {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     }
-    return 'dark'; // Default to sleek dark mode
-  });
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setThemeState] = useState<Theme>(() =>
+    getInitialTheme(typeof window !== 'undefined' ? window.localStorage : null)
+  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -33,14 +46,24 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    root.style.colorScheme = theme;
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f8fafc');
+    }
   }, [theme]);
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setThemeState((prev) => {
+      const next: Theme = prev === 'light' ? 'dark' : 'light';
+      persistThemePreference(next);
+      return next;
+    });
   };
 
   const setTheme = (newTheme: Theme) => {
+    persistThemePreference(newTheme);
     setThemeState(newTheme);
   };
 
