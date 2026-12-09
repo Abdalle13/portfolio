@@ -44,7 +44,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                   height={1280}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-[50%_25%] scale-[1.18] origin-bottom"
                 />
               </div>
             </motion.div>

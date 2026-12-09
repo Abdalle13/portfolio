@@ -75,7 +75,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) 
             <div className="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 dark:text-slate-500 mb-2.5">
               <FolderGit2 className="w-5 h-5" />
             </div>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 line-clamp-1 max-w-[220px]">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 line-clamp-2 max-w-[260px]">
               {project.title}
             </span>
           </div>
@@ -86,7 +86,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) 
       <div className="p-6 flex-1 flex flex-col">
         <div className="space-y-2.5 pb-6">
           <h3
-            className={`text-lg font-bold text-slate-900 dark:text-slate-100 transition-colors line-clamp-1 ${
+            className={`text-lg font-bold text-slate-900 dark:text-slate-100 transition-colors ${
               hasLiveUrl ? 'group-hover:text-primary-600 dark:group-hover:text-primary-400' : ''
             }`}
           >

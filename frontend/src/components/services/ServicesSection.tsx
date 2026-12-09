@@ -51,19 +51,19 @@ const REFINED_DESCRIPTIONS: Record<string, string> = {
   'Business Websites':
     'Responsive company websites designed to present your services clearly and make it easy for customers to reach you.',
   'E-commerce Applications':
-    'Online stores featuring product listings, search, shopping carts, checkout, and inventory tracking.',
+    'Online stores featuring product listings, search filtering, shopping carts, order placement, and inventory tracking.',
   'E-commerce Websites':
-    'Online stores featuring product listings, search, shopping carts, checkout, and inventory tracking.',
+    'Online stores featuring product listings, search filtering, shopping carts, order placement, and inventory tracking.',
   'School Management Systems':
     'Web portals for managing student registration, attendance, exam records, class schedules, and staff details.',
   'Restaurant Management Systems':
-    'Point-of-sale and order tools for handling table service, kitchen tickets, billing, and daily sales summaries.',
+    'Web-based restaurant systems for managing table orders, kitchen queues, billing records, and daily sales summaries.',
   'Restaurant Management & POS':
-    'Point-of-sale and order tools for handling table service, kitchen tickets, billing, and daily sales summaries.',
+    'Web-based restaurant systems for managing table orders, kitchen queues, billing records, and daily sales summaries.',
 };
 
 const LEGACY_DESCRIPTION_PATTERNS =
-  /scalable,\s*high-performance|corporate identity and conversion|catalog browsing,\s*shopping carts|streamlining student registration|real-time revenue reporting|custom web applications built from start|clean,\s*mobile-friendly company websites|clean,\s*responsive company websites|online shops with product search|online stores with product listings|web portals for student registration|web portals for managing student registration|order taking,\s*kitchen screen|point-of-sale and order tools covering/i;
+  /scalable,\s*high-performance|corporate identity and conversion|catalog browsing,\s*shopping carts|streamlining student registration|real-time revenue reporting|custom web applications built from start|clean,\s*mobile-friendly company websites|clean,\s*responsive company websites|online shops with product search|online stores with product listings|online stores featuring product listings,\s*search,\s*shopping carts,\s*checkout|web portals for student registration|web portals for managing student registration|order taking,\s*kitchen screen|point-of-sale and order tools/i;
 
 function getServiceDescription(service: Service): string {
   const refined = REFINED_DESCRIPTIONS[service.title];
@@ -161,7 +161,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
     },
     {
       title: 'Support After Launch',
-      desc: 'Guidance during setup and launch, with ongoing availability for bug fixes or follow-up improvements.',
+      desc: 'Handover guidance at launch, initial post-launch bug fixes, and optional updates by agreement.',
       icon: Headphones,
     },
   ];

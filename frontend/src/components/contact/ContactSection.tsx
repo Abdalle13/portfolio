@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMutation } from '@tanstack/react-query';
-import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2, X } from 'lucide-react';
 import { contactApi } from '@/services/api';
-import type { MessageFormData, Profile, Service } from '@/types';
+import type { MessageFormData, Profile } from '@/types';
 
 export interface ServiceInquirySelection {
   title: string;
@@ -13,24 +13,14 @@ export interface ServiceInquirySelection {
 interface ContactSectionProps {
   profile?: Profile | null;
   contactEmail?: string;
-  services?: Service[];
   inquirySelection?: ServiceInquirySelection | null;
 }
 
 const REAL_CONTACT_EMAIL = 'abdullahihusein103@gmail.com';
 
-const DEFAULT_SERVICE_OPTIONS = [
-  'Full-Stack Web Applications',
-  'Business Websites',
-  'E-commerce Applications',
-  'School Management Systems',
-  'Restaurant Management Systems',
-];
-
 export const ContactSection: React.FC<ContactSectionProps> = ({
   profile = null,
   contactEmail,
-  services = [],
   inquirySelection = null,
 }) => {
   const rawEmail = contactEmail?.trim() || profile?.email?.trim() || '';
@@ -59,20 +49,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setFieldErrors({});
     }
   }, [inquirySelection]);
-
-  const serviceOptions = useMemo(() => {
-    const titles =
-      services.length > 0
-        ? [...services]
-            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-            .map((s) => s.title)
-        : DEFAULT_SERVICE_OPTIONS;
-
-    if (selectedService && !titles.includes(selectedService)) {
-      return [...titles, selectedService];
-    }
-    return titles;
-  }, [services, selectedService]);
 
   const mutation = useMutation({
     mutationFn: contactApi.send,
@@ -294,25 +270,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Service Interest (desktop/tablet; hidden on mobile phones) */}
-                <div className="hidden sm:block space-y-1.5">
-                  <label htmlFor="contact-service" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Service <span className="text-slate-400 dark:text-slate-500 font-normal">(Optional)</span>
-                  </label>
-                  <select
-                    id="contact-service"
-                    value={selectedService}
-                    onChange={(e) => setSelectedService(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
-                  >
-                    <option value="">General Inquiry</option>
-                    {serviceOptions.map((title) => (
-                      <option key={title} value={title}>
-                        {title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {/* Selected service indicator (only shown when triggered via a service card "Inquire now" action) */}
+                {selectedService && (
+                  <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-primary-50 dark:bg-primary-950/40 border border-primary-200/80 dark:border-primary-800/60 text-xs text-primary-700 dark:text-primary-300">
+                    <span>
+                      Inquiring about: <strong className="font-semibold">{selectedService}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedService('')}
+                      aria-label="Clear selected service"
+                      className="p-1 rounded-md text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
 
                 {/* Message */}
                 <div className="space-y-1.5">

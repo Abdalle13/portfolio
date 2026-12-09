@@ -114,7 +114,6 @@ export const HomePage: React.FC = () => {
       <ContactSection
         profile={profile}
         contactEmail={settings?.contactEmail}
-        services={services}
         inquirySelection={inquirySelection}
       />
     </main>

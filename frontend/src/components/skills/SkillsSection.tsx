@@ -12,7 +12,7 @@ interface SkillsSectionProps {
 type DisplayCategory =
   | 'Frontend'
   | 'Backend'
-  | 'Database & Backend Services'
+  | 'Databases & Backend Services'
   | 'Tools & Platforms';
 
 interface CategoryConfig {
@@ -24,7 +24,7 @@ interface CategoryConfig {
 const CATEGORY_CONFIGS: CategoryConfig[] = [
   { id: 'Frontend', title: 'Frontend', icon: Layout },
   { id: 'Backend', title: 'Backend', icon: Server },
-  { id: 'Database & Backend Services', title: 'Database & Backend Services', icon: Database },
+  { id: 'Databases & Backend Services', title: 'Databases & Backend Services', icon: Database },
   { id: 'Tools & Platforms', title: 'Tools & Platforms', icon: Wrench },
 ];
 
@@ -42,9 +42,9 @@ const DEFAULT_SKILLS: Array<{ name: string; category: DisplayCategory }> = [
   { name: 'Express.js', category: 'Backend' },
   { name: 'REST APIs', category: 'Backend' },
   { name: 'Mongoose', category: 'Backend' },
-  // Database & Backend Services (2)
-  { name: 'MongoDB', category: 'Database & Backend Services' },
-  { name: 'Supabase', category: 'Database & Backend Services' },
+  // Databases & Backend Services (2)
+  { name: 'MongoDB', category: 'Databases & Backend Services' },
+  { name: 'Supabase', category: 'Databases & Backend Services' },
   // Tools & Platforms (6)
   { name: 'Git', category: 'Tools & Platforms' },
   { name: 'GitHub', category: 'Tools & Platforms' },
@@ -57,8 +57,8 @@ const DEFAULT_SKILLS: Array<{ name: string; category: DisplayCategory }> = [
 function classifySkill(skill: Skill): DisplayCategory {
   const lower = skill.name.trim().toLowerCase();
   if (lower === 'mongoose') return 'Backend';
-  if (lower === 'mongodb' || lower === 'supabase') return 'Database & Backend Services';
-  if (skill.category === 'Database') return 'Database & Backend Services';
+  if (lower === 'mongodb' || lower === 'supabase') return 'Databases & Backend Services';
+  if (skill.category === 'Database') return 'Databases & Backend Services';
   if (skill.category === 'Backend') return 'Backend';
   if (skill.category === 'Tools & Platforms') return 'Tools & Platforms';
   return 'Frontend';
@@ -68,7 +68,7 @@ function buildGroupedSkills(apiSkills: Skill[]): Record<DisplayCategory, Array<{
   const groups: Record<DisplayCategory, Array<{ id: string; name: string }>> = {
     Frontend: [],
     Backend: [],
-    'Database & Backend Services': [],
+    'Databases & Backend Services': [],
     'Tools & Platforms': [],
   };
 
@@ -104,9 +104,9 @@ function buildGroupedSkills(apiSkills: Skill[]): Record<DisplayCategory, Array<{
     });
   }
 
-  // Ensure Supabase is included under Database & Backend Services if absent from an older seed
+  // Ensure Supabase is included under Databases & Backend Services if absent from an older seed
   if (!seen.has('supabase')) {
-    groups['Database & Backend Services'].push({ id: 'supabase-service', name: 'Supabase' });
+    groups['Databases & Backend Services'].push({ id: 'supabase-service', name: 'Supabase' });
   }
 
   // Ensure Netlify is included under Tools & Platforms if absent from an older seed
