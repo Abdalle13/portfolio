@@ -177,16 +177,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
               transition={{ duration: 0.25 }}
               className="w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[340px]"
             >
-              <div className="aspect-square w-full rounded-full overflow-hidden border-2 border-primary-600/20 dark:border-primary-400/25 bg-slate-100 dark:bg-slate-800/75 shadow-lg shadow-primary-600/10 dark:shadow-primary-950/40">
+              <div className="aspect-square w-full rounded-full overflow-hidden border border-primary-600/20 dark:border-primary-400/20 bg-slate-100 dark:bg-slate-800/75 shadow-sm shadow-slate-900/5 dark:shadow-slate-950/30">
                 <img
                   {...heroImageProps}
                   alt={name}
-                  width={724}
-                  height={1280}
+                  width={1160}
+                  height={1355}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  className="w-full h-full object-cover object-top select-none"
+                  className="w-full h-full object-cover object-[50%_20%] select-none"
                 />
               </div>
             </motion.div>

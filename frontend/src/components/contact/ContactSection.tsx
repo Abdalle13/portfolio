@@ -294,8 +294,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Service Interest */}
-                <div className="space-y-1.5">
+                {/* Service Interest (desktop/tablet; hidden on mobile phones) */}
+                <div className="hidden sm:block space-y-1.5">
                   <label htmlFor="contact-service" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Service <span className="text-slate-400 dark:text-slate-500 font-normal">(Optional)</span>
                   </label>

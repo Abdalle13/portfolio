@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, Mail } from 'lucide-react';
 import type { Profile } from '@/types';
-import aboutImageFallback from '@/assets/about-image1.jpg';
+import aboutImageFallback from '@/assets/about-image.png';
 import { getResponsiveImageProps } from '@/utils/image';
 
 interface AboutSectionProps {
@@ -40,8 +40,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                 <img
                   {...aboutImageProps}
                   alt={profile?.name || 'Abdalle Hussein'}
-                  width={780}
-                  height={936}
+                  width={724}
+                  height={1280}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover object-top"
