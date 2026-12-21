@@ -6,6 +6,13 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Same-origin proxy for /api/* -> Vercel backend (avoids cross-origin / ISP DNS issues)
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://portfolio-flame-eight-x65samjymi.vercel.app/api/:splat"
+  status = 200
+  force  = true
+
 # SPA fallback — same as _redirects but via toml (belt & suspenders)
 [[redirects]]
   from   = "/*"

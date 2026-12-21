@@ -38,10 +38,15 @@ export const setStoredAuthToken = (token: string | null): void => {
   }
 };
 
+const PRODUCTION_PROXY_BASE_URL = '/api';
+const configuredBaseUrl = import.meta.env.PROD
+  ? PRODUCTION_PROXY_BASE_URL
+  : import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: configuredBaseUrl,
   withCredentials: true,
-  timeout: 15000,
+  timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -62,7 +67,26 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    const config = error?.config as (typeof error.config & { _retriedViaProxy?: boolean }) | undefined;
+
+    // If a direct external API request fails at the network/DNS/timeout layer in production,
+    // retry once via the same-origin Netlify /api proxy.
+    if (
+      import.meta.env.PROD &&
+      config &&
+      !config._retriedViaProxy &&
+      !error?.response &&
+      typeof window !== 'undefined' &&
+      config.baseURL &&
+      config.baseURL !== PRODUCTION_PROXY_BASE_URL &&
+      !config.baseURL.startsWith(window.location.origin)
+    ) {
+      config._retriedViaProxy = true;
+      config.baseURL = PRODUCTION_PROXY_BASE_URL;
+      return api.request(config);
+    }
+
     if (error?.response?.status === 401) {
       setStoredAuthToken(null);
     }
@@ -118,12 +142,8 @@ export const authApi = {
 // --- Public: Profile ---------------------------------------------------------
 export const profileApi = {
   get: async (): Promise<Profile | null> => {
-    try {
-      const { data } = await api.get<ApiResponse<Profile>>('/profile');
-      return data.data ?? null;
-    } catch {
-      return null;
-    }
+    const { data } = await api.get<ApiResponse<Profile>>('/profile');
+    return data.data ?? null;
   },
 };
 
@@ -147,48 +167,32 @@ export const projectsApi = {
 // --- Public: Skills ----------------------------------------------------------
 export const skillsApi = {
   getAll: async (): Promise<Skill[]> => {
-    try {
-      const { data } = await api.get<ApiResponse<Skill[]>>('/skills');
-      return data.data ?? [];
-    } catch {
-      return [];
-    }
+    const { data } = await api.get<ApiResponse<Skill[]>>('/skills');
+    return data.data ?? [];
   },
 };
 
 // --- Public: Education -------------------------------------------------------
 export const educationApi = {
   getAll: async (): Promise<Education[]> => {
-    try {
-      const { data } = await api.get<ApiResponse<Education[]>>('/education');
-      return data.data ?? [];
-    } catch {
-      return [];
-    }
+    const { data } = await api.get<ApiResponse<Education[]>>('/education');
+    return data.data ?? [];
   },
 };
 
 // --- Public: Services --------------------------------------------------------
 export const servicesApi = {
   getAll: async (): Promise<Service[]> => {
-    try {
-      const { data } = await api.get<ApiResponse<Service[]>>('/services');
-      return data.data ?? [];
-    } catch {
-      return [];
-    }
+    const { data } = await api.get<ApiResponse<Service[]>>('/services');
+    return data.data ?? [];
   },
 };
 
 // --- Public: Settings --------------------------------------------------------
 export const settingsApi = {
   get: async (): Promise<SiteSetting | null> => {
-    try {
-      const { data } = await api.get<ApiResponse<SiteSetting>>('/settings');
-      return data.data ?? null;
-    } catch {
-      return null;
-    }
+    const { data } = await api.get<ApiResponse<SiteSetting>>('/settings');
+    return data.data ?? null;
   },
 };
 

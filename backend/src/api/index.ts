@@ -9,28 +9,39 @@ try {
   // Ignore if restricted
 }
 
-// Cache the db connection across serverless warm invocations
-let isConnected = false;
+// Cache the db connection (and in-flight handshake) across serverless invocations
+let connectPromise: Promise<void> | null = null;
 
-const connectDB = async (): Promise<void> => {
-  if (isConnected && mongoose.connection.readyState === 1) return;
+const connectDB = async (): Promise<boolean> => {
+  if (mongoose.connection.readyState === 1) return true;
 
   const uri = process.env.DATABASE_URL;
   if (!uri) {
     console.error('[DB] DATABASE_URL environment variable is missing.');
-    return;
+    return false;
+  }
+
+  if (!connectPromise) {
+    connectPromise = mongoose
+      .connect(uri, {
+        bufferCommands: false,
+        serverSelectionTimeoutMS: 15000,
+      })
+      .then(() => {
+        console.log('[DB] Connected to MongoDB Atlas');
+      })
+      .catch((err) => {
+        connectPromise = null;
+        console.error('[DB] MongoDB Atlas connection error in serverless handler:', err);
+        throw err;
+      });
   }
 
   try {
-    await mongoose.connect(uri, {
-      bufferCommands: false,
-      serverSelectionTimeoutMS: 5000,
-    });
-    isConnected = true;
-    console.log('[DB] Connected to MongoDB Atlas');
-  } catch (err) {
-    console.error('[DB] MongoDB Atlas connection error in serverless handler:', err);
-    // Don't crash immediately; allow app to respond with error if needed
+    await connectPromise;
+    return Number(mongoose.connection.readyState) === 1;
+  } catch {
+    return false;
   }
 };
 
@@ -39,7 +50,14 @@ const app = createApp();
 
 // Vercel serverless handler — wraps every request
 export default async function handler(req: any, res: any): Promise<void> {
-  await connectDB();
+  const ready = await connectDB();
+  if (!ready) {
+    res.status(503).json({
+      success: false,
+      message: 'Database connection is temporarily unavailable. Please try again.',
+    });
+    return;
+  }
   return app(req, res);
 }
 
