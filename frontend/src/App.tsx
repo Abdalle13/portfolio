@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, Component, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -6,19 +6,82 @@ import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { RootLayout } from '@/layouts/RootLayout';
 import { AdminLayout } from '@/layouts/AdminLayout';
 
+// ─── Lazy loader with automatic reload on stale chunk after deploy ───────────
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    const storageKey = 'portfolio_chunk_reloaded';
+    try {
+      const mod = await factory();
+      sessionStorage.removeItem(storageKey);
+      return mod;
+    } catch (error) {
+      const alreadyReloaded = sessionStorage.getItem(storageKey) === '1';
+      if (!alreadyReloaded) {
+        sessionStorage.setItem(storageKey, '1');
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      throw error;
+    }
+  });
+}
+
+// ─── Error Boundary so route/chunk errors never show a blank white page ──────
+class AppErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('[AppErrorBoundary]', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6 text-center">
+          <div className="max-w-sm space-y-4">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+              Page failed to load
+            </h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              A new version was deployed or your connection interrupted.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-5 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-colors"
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 // ─── Lazy-loaded pages for code splitting ───────────────────────────────────
-const HomePage               = lazy(() => import('@/pages/HomePage').then(m => ({ default: m.HomePage })));
-const ProjectsPage           = lazy(() => import('@/pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
-const AdminLoginPage         = lazy(() => import('@/pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
-const AdminDashboardPage     = lazy(() => import('@/pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
-const AdminProjectsPage      = lazy(() => import('@/pages/AdminProjectsPage').then(m => ({ default: m.AdminProjectsPage })));
-const AdminSkillsPage        = lazy(() => import('@/pages/AdminSkillsPage').then(m => ({ default: m.AdminSkillsPage })));
-const AdminEducationPage     = lazy(() => import('@/pages/AdminEducationPage').then(m => ({ default: m.AdminEducationPage })));
-const AdminServicesPage      = lazy(() => import('@/pages/AdminServicesPage').then(m => ({ default: m.AdminServicesPage })));
-const AdminMessagesPage      = lazy(() => import('@/pages/AdminMessagesPage').then(m => ({ default: m.AdminMessagesPage })));
-const AdminProfileSettingsPage = lazy(() => import('@/pages/AdminProfileSettingsPage').then(m => ({ default: m.AdminProfileSettingsPage })));
-const AdminMediaPage         = lazy(() => import('@/pages/AdminMediaPage').then(m => ({ default: m.AdminMediaPage })));
-const NotFoundPage           = lazy(() => import('@/pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
+const HomePage               = lazyWithRetry(() => import('@/pages/HomePage').then(m => ({ default: m.HomePage })));
+const ProjectsPage           = lazyWithRetry(() => import('@/pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
+const AdminLoginPage         = lazyWithRetry(() => import('@/pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
+const AdminDashboardPage     = lazyWithRetry(() => import('@/pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
+const AdminProjectsPage      = lazyWithRetry(() => import('@/pages/AdminProjectsPage').then(m => ({ default: m.AdminProjectsPage })));
+const AdminSkillsPage        = lazyWithRetry(() => import('@/pages/AdminSkillsPage').then(m => ({ default: m.AdminSkillsPage })));
+const AdminEducationPage     = lazyWithRetry(() => import('@/pages/AdminEducationPage').then(m => ({ default: m.AdminEducationPage })));
+const AdminServicesPage      = lazyWithRetry(() => import('@/pages/AdminServicesPage').then(m => ({ default: m.AdminServicesPage })));
+const AdminMessagesPage      = lazyWithRetry(() => import('@/pages/AdminMessagesPage').then(m => ({ default: m.AdminMessagesPage })));
+const AdminProfileSettingsPage = lazyWithRetry(() => import('@/pages/AdminProfileSettingsPage').then(m => ({ default: m.AdminProfileSettingsPage })));
+const AdminMediaPage         = lazyWithRetry(() => import('@/pages/AdminMediaPage').then(m => ({ default: m.AdminMediaPage })));
+const NotFoundPage           = lazyWithRetry(() => import('@/pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 // ─── Page-level loading fallback ────────────────────────────────────────────
 const PageLoader: React.FC = () => (
@@ -79,7 +142,8 @@ export const App: React.FC = () => {
       <ThemeProvider>
         <AuthProvider>
           <BrowserRouter>
-            <Suspense fallback={<PageLoader />}>
+            <AppErrorBoundary>
+              <Suspense fallback={<PageLoader />}>
               <Routes>
                 {/* Public Portfolio Routes */}
                 <Route path="/" element={<RootLayout />}>
@@ -116,7 +180,8 @@ export const App: React.FC = () => {
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>
               </Routes>
-            </Suspense>
+              </Suspense>
+            </AppErrorBoundary>
           </BrowserRouter>
         </AuthProvider>
       </ThemeProvider>
