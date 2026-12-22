@@ -1,0 +1,15 @@
+name: Keep Portfolio Backend Alive
+
+on:
+  schedule:
+    - cron: '0 12 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Portfolio API & MongoDB Atlas
+        run: |
+          curl -fsS "https://portfolio-flame-eight-x65samjymi.vercel.app/api/profile" > /dev/null
+          echo "Portfolio backend & MongoDB Atlas are awake!"
