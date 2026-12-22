@@ -16,6 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
   const name = profile?.name || 'Abdalle Hussein';
   const title = profile?.title || 'Full-Stack Developer';
   const heroDescription =
+    settings?.siteDescription?.trim() ||
     "I'm a Computer Science graduate and Full-Stack Developer interested in building practical web applications that solve real-world problems. I enjoy developing user-friendly interfaces, building backend systems, and creating reliable software solutions.";
   const cvUrl = profile?.cv || '';
   const heroImageProps = getResponsiveImageProps(

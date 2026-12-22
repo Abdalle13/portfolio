@@ -21,9 +21,12 @@ export const AdminMessagesPage: React.FC = () => {
     onSuccess: (updatedMsg) => {
       queryClient.invalidateQueries({ queryKey: ['admin-messages'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
-      if (selectedMessage && selectedMessage._id === updatedMsg._id) {
+      if (updatedMsg?._id && selectedMessage?._id === updatedMsg._id) {
         setSelectedMessage(updatedMsg);
       }
+    },
+    onError: (err) => {
+      console.error('Failed to update message status:', err);
     },
   });
 

@@ -18,18 +18,28 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
   );
   const configuredEmail = profile?.email?.trim();
   const hasConfiguredEmail = Boolean(configuredEmail && configuredEmail !== 'contact@abdalle.dev');
+  const aboutParagraphs = profile?.about?.trim()
+    ? profile.about
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+    : [
+        "I'm Abdalle Hussein, a Computer Science graduate from Jamhuriya University of Science and Technology (JUST), with an interest in full-stack development and building practical software solutions.",
+        "I enjoy turning ideas into functional web applications, working across frontend and backend development, and solving problems through code. For over a year, I've been learning and building personal projects, exploring different types of applications, including school management systems, restaurant management platforms, and e-commerce websites.",
+        "Currently, I work as an Application Support Engineer at Relia Trusty, where I collaborate with the team on the Royal system. Alongside my professional role, I'm continuing to strengthen my software development skills and grow as a Full-Stack Developer.",
+      ];
 
   return (
     <section id="about" className="py-12 sm:py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
-          {/* Left Column (Desktop) / Below Text (Mobile): Profile Photograph */}
+          {/* Desktop Only: Profile Photograph (hidden on mobile since Hero already shows portrait) */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="order-2 lg:order-1 lg:col-span-5 flex justify-center lg:justify-start"
+            className="hidden lg:flex lg:order-1 lg:col-span-5 justify-start"
           >
             <motion.div
               whileHover={{ y: -4 }}
@@ -63,15 +73,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
             </h2>
 
             <div className="space-y-4 text-base sm:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed">
-              <p>
-                I&apos;m Abdalle Hussein, a Computer Science graduate from Jamhuriya University of Science and Technology (JUST), with an interest in full-stack development and building practical software solutions.
-              </p>
-              <p className="text-slate-600 dark:text-slate-400">
-                I enjoy turning ideas into functional web applications, working across frontend and backend development, and solving problems through code. For over a year, I&apos;ve been learning and building personal projects, exploring different types of applications, including school management systems, restaurant management platforms, and e-commerce websites.
-              </p>
-              <p className="text-slate-600 dark:text-slate-400">
-                Currently, I work as an Application Support Engineer at Relia Trusty, where I collaborate with the team on the Royal system. Alongside my professional role, I&apos;m continuing to strengthen my software development skills and grow as a Full-Stack Developer.
-              </p>
+              {aboutParagraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className={index > 0 ? 'text-slate-600 dark:text-slate-400' : undefined}
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
             {(hasConfiguredEmail || profile?.cv) && (
