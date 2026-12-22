@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Mail, MailOpen, Trash2, X, Loader2, Archive, Reply, CheckCircle2 } from 'lucide-react';
+import { Mail, MailOpen, Trash2, X, Loader2, Archive, Reply, CheckCircle2, Search } from 'lucide-react';
 import { messagesApi } from '@/services/api';
 import type { Message, MessageStatus } from '@/types';
 
 export const AdminMessagesPage: React.FC = () => {
   const queryClient = useQueryClient();
   const [filter, setFilter] = useState<'all' | 'unread' | 'read' | 'archived'>('all');
+  const [search, setSearch] = useState('');
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
   const { data: messages = [], isLoading } = useQuery({
@@ -43,10 +44,22 @@ export const AdminMessagesPage: React.FC = () => {
   };
 
   const filteredMessages = messages.filter((m) => {
-    if (filter === 'unread') return !m.read;
-    if (filter === 'read') return m.read && m.status !== 'archived';
-    if (filter === 'archived') return m.status === 'archived';
-    return true;
+    const matchesTab =
+      filter === 'unread'
+        ? !m.read
+        : filter === 'read'
+        ? m.read && m.status !== 'archived'
+        : filter === 'archived'
+        ? m.status === 'archived'
+        : true;
+    if (!matchesTab) return false;
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      m.name?.toLowerCase().includes(q) ||
+      m.email?.toLowerCase().includes(q) ||
+      m.message?.toLowerCase().includes(q)
+    );
   });
 
   const unreadCount = messages.filter((m) => !m.read).length;
@@ -64,8 +77,20 @@ export const AdminMessagesPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Status Filters */}
-        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm shrink-0">
+        {/* Search + Status Filters */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search messages..."
+              className="pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500 w-44 sm:w-52"
+            />
+          </div>
+
+          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm shrink-0">
           {(['all', 'unread', 'read', 'archived'] as const).map((tab) => (
             <button
               key={tab}
@@ -79,6 +104,7 @@ export const AdminMessagesPage: React.FC = () => {
               {tab} {tab === 'unread' && unreadCount > 0 && `(${unreadCount})`}
             </button>
           ))}
+          </div>
         </div>
       </div>
 

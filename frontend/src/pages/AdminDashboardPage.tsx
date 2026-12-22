@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   ExternalLink,
   ArrowRight,
-  Database,
   Globe,
   Plus,
 } from 'lucide-react';
@@ -81,15 +80,15 @@ export const AdminDashboardPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-8 max-w-7xl">
+    <div className="space-y-6 max-w-7xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-            Administrative Dashboard
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+            Overview
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Real-time content management and incoming communication portal.
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Portfolio projects, skills, and incoming messages.
           </p>
         </div>
 
@@ -271,23 +270,19 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {/* System Status Banner */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs gap-3">
-        <div className="flex items-center space-x-6">
+      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-wrap items-center justify-between text-xs gap-3">
+        <div className="flex flex-wrap items-center gap-5">
           <div className="flex items-center space-x-2 text-emerald-600 dark:text-emerald-400 font-semibold">
             <CheckCircle2 className="w-4 h-4" />
-            <span>MongoDB Connected</span>
+            <span>MongoDB Atlas Connected</span>
           </div>
           <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
             <Globe className="w-4 h-4 text-primary-500" />
-            <span>REST API Online (Port 5000)</span>
-          </div>
-          <div className="flex items-center space-x-2 text-slate-500">
-            <Database className="w-4 h-4 text-slate-400" />
-            <span>Database: abdalle_portfolio</span>
+            <span>API Online</span>
           </div>
         </div>
         <div className="text-slate-400 font-mono text-[11px]">
-          Auto-sync: every 30s
+          Auto-refresh: 30s
         </div>
       </div>
     </div>

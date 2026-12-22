@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Plus, Trash2, Edit2, X, Loader2 } from 'lucide-react';
+import { Plus, Trash2, Edit2, X, Loader2, Search } from 'lucide-react';
 import { adminSkillsApi } from '@/services/api';
 import type { Skill, SkillCategory } from '@/types';
 
@@ -15,6 +15,7 @@ export const AdminSkillsPage: React.FC = () => {
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState<Skill | null>(null);
+  const [search, setSearch] = useState('');
 
   const [formData, setFormData] = useState<{
     name: string;
@@ -122,29 +123,44 @@ export const AdminSkillsPage: React.FC = () => {
             Skills & Competencies
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Manage technical proficiencies across Frontend, Backend, Database, and Tools.
+            Manage technical skills across Frontend, Backend, Database, and Tools.
           </p>
         </div>
 
-        <button
-          onClick={openCreateModal}
-          className="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4 mr-1.5" />
-          <span>Add New Skill</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search skills..."
+              className="pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500 w-44 sm:w-52"
+            />
+          </div>
+
+          <button
+            onClick={openCreateModal}
+            className="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm"
+          >
+            <Plus className="w-4 h-4 mr-1.5" />
+            <span>Add Skill</span>
+          </button>
+        </div>
       </div>
 
       {/* Categorized Grids */}
       {isLoading ? (
         <div className="p-12 text-center text-slate-400 flex items-center justify-center space-x-2">
           <Loader2 className="w-5 h-5 animate-spin text-primary-500" />
-          <span>Loading skills from MongoDB...</span>
+          <span>Loading skills...</span>
         </div>
       ) : (
         <div className="space-y-6">
           {CATEGORIES.map((cat) => {
-            const catSkills = skills.filter((s) => s.category === cat);
+            const catSkills = skills.filter(
+              (s) => s.category === cat && s.name.toLowerCase().includes(search.trim().toLowerCase())
+            );
             return (
               <div
                 key={cat}

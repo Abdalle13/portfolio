@@ -126,7 +126,7 @@ export const AdminServicesPage: React.FC = () => {
       {isLoading ? (
         <div className="p-12 text-center text-slate-400 flex items-center justify-center space-x-2">
           <Loader2 className="w-5 h-5 animate-spin text-primary-500" />
-          <span>Loading services from MongoDB...</span>
+          <span>Loading services...</span>
         </div>
       ) : services.length === 0 ? (
         <div className="p-12 text-center text-slate-400 space-y-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
