@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, Mail } from 'lucide-react';
 import type { Profile } from '@/types';
-import aboutImageFallback from '@/assets/about-image.jpg';
+import aboutImageFallback from '@/assets/about-image.png';
 import { getResponsiveImageProps } from '@/utils/image';
 
 interface AboutSectionProps {

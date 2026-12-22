@@ -15,8 +15,14 @@
     scroll-behavior: smooth;
     overflow-x: clip;
     max-width: 100%;
+    overscroll-behavior: none;
     overscroll-behavior-x: none;
+    overscroll-behavior-y: none;
     touch-action: manipulation;
+  }
+
+  body {
+    min-height: 100dvh;
   }
 
   /* Prevent mobile browsers from auto-zooming on input focus */

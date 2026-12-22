@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, Download, GraduationCap, Briefcase } from 'lucide-react';
 import type { Profile, SiteSetting } from '@/types';
-import heroImageFallback from '@/assets/hero-image.jpg';
+import heroImageFallback from '@/assets/hero-image.png';
 import { GitHubColorIcon, LinkedInColorIcon } from '@/components/ui/SocialIcons';
 import { getResponsiveImageProps } from '@/utils/image';
 
