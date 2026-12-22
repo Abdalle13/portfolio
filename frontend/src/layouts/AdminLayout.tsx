@@ -44,8 +44,8 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex transition-colors duration-200">
-      {/* Sidebar Desktop */}
-      <aside className="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between hidden md:flex shrink-0">
+      {/* Sidebar Desktop (fixed height, sticky) */}
+      <aside className="w-64 md:sticky md:top-0 md:h-screen border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-col justify-between hidden md:flex shrink-0">
         <div>
           {/* Header */}
           <div className="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800">
@@ -126,9 +126,16 @@ export const AdminLayout: React.FC = () => {
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
-            <Link to="/" className="text-xs text-primary-600 hover:underline">
+            <Link to="/" className="text-xs font-medium text-primary-600 hover:underline px-1.5">
               Website
             </Link>
+            <button
+              onClick={handleLogout}
+              aria-label="Logout"
+              className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900/50 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
         </div>
 

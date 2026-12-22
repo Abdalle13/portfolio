@@ -20,7 +20,7 @@ const AUTH_TOKEN_STORAGE_KEY = 'portfolio_admin_token';
 
 export const getStoredAuthToken = (): string | null => {
   try {
-    return sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+    return localStorage.getItem(AUTH_TOKEN_STORAGE_KEY) || sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
   } catch {
     return null;
   }
@@ -29,8 +29,10 @@ export const getStoredAuthToken = (): string | null => {
 export const setStoredAuthToken = (token: string | null): void => {
   try {
     if (token) {
+      localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
       sessionStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
     } else {
+      localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
       sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
     }
   } catch {

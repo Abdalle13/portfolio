@@ -9,13 +9,23 @@
     --color-bg-dark: 15 23 42; /* #0F172A */
   }
 
-  html {
+  html,
+  body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+    touch-action: manipulation;
   }
 
-  body {
-    overflow-x: hidden;
+  /* Prevent mobile browsers from auto-zooming on input focus */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 }
 
