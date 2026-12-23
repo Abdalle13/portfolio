@@ -51,7 +51,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
   };
 
   return (
-    <section id="home" className="relative pt-20 sm:pt-28 lg:pt-32 pb-8 sm:pb-12 lg:pb-16 overflow-hidden">
+    <section
+      id="home"
+      className="relative lg:min-h-[calc(100svh-4rem)] flex items-center pt-24 pb-12 sm:pt-28 sm:pb-16 lg:py-20 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           {/* Left Column: Identity, Role, Education & Actions */}

@@ -8,8 +8,10 @@ export const AdminProfileSettingsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'profile' | 'settings'>('profile');
   const [saveSuccess, setSaveSuccess] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const aboutImageInputRef = useRef<HTMLInputElement>(null);
   const cvInputRef = useRef<HTMLInputElement>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [isUploadingAboutImage, setIsUploadingAboutImage] = useState(false);
   const [isUploadingCv, setIsUploadingCv] = useState(false);
 
   // Profile Query
@@ -32,6 +34,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
     email: '',
     about: '',
     heroImage: '',
+    aboutImage: '',
     cv: '',
   });
 
@@ -57,6 +60,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
         email: profile.email || '',
         about: profile.about || '',
         heroImage: profile.heroImage || '',
+        aboutImage: profile.aboutImage || '',
         cv: profile.cv || '',
       });
     }
@@ -123,9 +127,24 @@ export const AdminProfileSettingsPage: React.FC = () => {
       const uploaded = await adminMediaApi.upload(file, '/portfolio/profile');
       setProfileForm((prev) => ({ ...prev, heroImage: uploaded.url }));
     } catch (err: any) {
-      alert(err.message || 'Avatar upload failed.');
+      alert(err.message || 'Hero image upload failed.');
     } finally {
       setIsUploadingAvatar(false);
+    }
+  };
+
+  const handleAboutImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setIsUploadingAboutImage(true);
+      const uploaded = await adminMediaApi.upload(file, '/portfolio/profile');
+      setProfileForm((prev) => ({ ...prev, aboutImage: uploaded.url }));
+    } catch (err: any) {
+      alert(err.message || 'About image upload failed.');
+    } finally {
+      setIsUploadingAboutImage(false);
     }
   };
 
@@ -322,6 +341,46 @@ export const AdminProfileSettingsPage: React.FC = () => {
                 </div>
 
                 <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      About Section Image URL
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => aboutImageInputRef.current?.click()}
+                      disabled={isUploadingAboutImage}
+                      className="inline-flex items-center text-[11px] font-semibold text-primary-600 dark:text-primary-400 hover:underline disabled:opacity-50"
+                    >
+                      {isUploadingAboutImage ? (
+                        <>
+                          <Loader2 className="w-3 h-3 mr-1 animate-spin" />
+                          <span>Uploading...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-3 h-3 mr-1" />
+                          <span>Upload Photo</span>
+                        </>
+                      )}
+                    </button>
+                    <input
+                      ref={aboutImageInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleAboutImageUpload}
+                      className="hidden"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={profileForm.aboutImage}
+                    onChange={(e) => setProfileForm({ ...profileForm, aboutImage: e.target.value })}
+                    placeholder="https://ik.imagekit.io/..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                       CV / Resume File URL

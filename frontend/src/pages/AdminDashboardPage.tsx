@@ -7,10 +7,8 @@ import {
   GraduationCap,
   Briefcase,
   Mail,
-  CheckCircle2,
   ExternalLink,
   ArrowRight,
-  Globe,
   Plus,
 } from 'lucide-react';
 import { dashboardApi } from '@/services/api';
@@ -266,23 +264,6 @@ export const AdminDashboardPage: React.FC = () => {
               ))}
             </div>
           )}
-        </div>
-      </div>
-
-      {/* System Status Banner */}
-      <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-wrap items-center justify-between text-xs gap-3">
-        <div className="flex flex-wrap items-center gap-5">
-          <div className="flex items-center space-x-2 text-emerald-600 dark:text-emerald-400 font-semibold">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>MongoDB Atlas Connected</span>
-          </div>
-          <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
-            <Globe className="w-4 h-4 text-primary-500" />
-            <span>API Online</span>
-          </div>
-        </div>
-        <div className="text-slate-400 font-mono text-[11px]">
-          Auto-refresh: 30s
         </div>
       </div>
     </div>
