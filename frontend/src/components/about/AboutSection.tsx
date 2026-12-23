@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Download, Mail } from 'lucide-react';
+import { Download } from 'lucide-react';
 import type { Profile } from '@/types';
 import aboutImageFallback from '@/assets/about-image.png';
 import { getResponsiveImageProps } from '@/utils/image';
@@ -16,8 +16,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
     [360, 560, 780],
     '(max-width: 639px) 280px, (max-width: 1023px) 340px, 390px'
   );
-  const configuredEmail = profile?.email?.trim();
-  const hasConfiguredEmail = Boolean(configuredEmail && configuredEmail !== 'contact@abdalle.dev');
 
   return (
     <section id="about" className="py-12 sm:py-20 lg:py-28 relative">
@@ -74,30 +72,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
               </p>
             </div>
 
-            {(hasConfiguredEmail || profile?.cv) && (
+            {profile?.cv && (
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                {hasConfiguredEmail && (
-                  <a
-                    href={`mailto:${configuredEmail}`}
-                    className="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                  >
-                    <Mail className="w-4 h-4 mr-2 text-primary-600 dark:text-primary-400" />
-                    <span>{configuredEmail}</span>
-                  </a>
-                )}
-
-                {profile?.cv && (
-                  <a
-                    href={profile.cv}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download
-                    className="inline-flex items-center px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    <span>Download CV</span>
-                  </a>
-                )}
+                <a
+                  href={profile.cv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="inline-flex items-center px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  <span>Download CV</span>
+                </a>
               </div>
             )}
           </motion.div>
