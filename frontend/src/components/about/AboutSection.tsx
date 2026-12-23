@@ -18,7 +18,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
   );
 
   return (
-    <section id="about" className="py-10 sm:py-14 lg:py-16 relative">
+    <section id="about" className="py-14 sm:py-20 lg:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
           {/* Left Column (Desktop) / Below Text (Mobile): Profile Photograph */}

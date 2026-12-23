@@ -53,7 +53,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, settings, isL
   return (
     <section
       id="home"
-      className="relative pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-28 lg:pb-12 overflow-hidden"
+      className="relative lg:min-h-[100svh] flex items-center pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-20 lg:pb-12 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
