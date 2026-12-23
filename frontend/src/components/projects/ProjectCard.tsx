@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 import type { Project } from '@/types';
 import { getResponsiveImageProps } from '@/utils/image';
-import veyraThumb from '@/assets/veyra.png';
 
 interface ProjectCardProps {
   project: Project;
@@ -17,8 +16,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) 
     setImageError(false);
   }, [project.image]);
 
-  const isVeyra = /veyra/i.test(`${project.title} ${project.slug}`);
-  const rawImage = project.image?.trim() || (isVeyra ? veyraThumb : '');
+  const rawImage = project.image?.trim() || '';
   const hasImage = Boolean(rawImage) && !imageError;
   const screenshotProps = hasImage
     ? getResponsiveImageProps(
