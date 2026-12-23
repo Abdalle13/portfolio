@@ -18,7 +18,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index = 0 }) 
   }, [project.image]);
 
   const isVeyra = /veyra/i.test(`${project.title} ${project.slug}`);
-  const rawImage = isVeyra ? veyraThumb : project.image?.trim() || '';
+  const rawImage = project.image?.trim() || (isVeyra ? veyraThumb : '');
   const hasImage = Boolean(rawImage) && !imageError;
   const screenshotProps = hasImage
     ? getResponsiveImageProps(
