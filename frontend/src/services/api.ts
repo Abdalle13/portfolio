@@ -139,6 +139,25 @@ export const authApi = {
     const payload = data.data as { admin?: Admin } & Partial<Admin>;
     return (payload?.admin ?? payload) as Admin;
   },
+
+  updateCredentials: async (payload: {
+    currentPassword: string;
+    newEmail?: string;
+    newPassword?: string;
+  }): Promise<Admin> => {
+    try {
+      const { data } = await api.put<ApiResponse<{ admin: Admin; token?: string }>>(
+        '/auth/credentials',
+        payload
+      );
+      if (data.data?.token) {
+        setStoredAuthToken(data.data.token);
+      }
+      return data.data!.admin;
+    } catch (err) {
+      throw new Error(extractMessage(err));
+    }
+  },
 };
 
 // --- Public: Profile ---------------------------------------------------------
