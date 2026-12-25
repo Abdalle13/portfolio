@@ -1,102 +1,72 @@
-# Personal Portfolio & Content Management System
+# Abdalle Hussein — Personal Portfolio & CMS
 
-A modern, production-ready portfolio platform designed to showcase software engineering projects, technical expertise, and professional milestones.
+[![Live Site](https://img.shields.io/badge/Live%20Site-abdalle--portfolio.netlify.app-2563EB?style=for-the-badge)](https://abdalle-portfolio.netlify.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Abdalle13-0F172A?style=for-the-badge)](https://github.com/Abdalle13)
 
-Built to deliver a fast, responsive, and seamless experience for visitors, paired with a secure administrative dashboard for real-time content management, project showcases, and communication handling.
-
----
-
-## 🌟 Key Architecture & Capabilities
-
-- **Client-First Public Interface:** High-performance, fully accessible, responsive web application supporting seamless dark/light modes, fine-tuned micro-interactions, and SEO optimization.
-- **Dedicated Administrative CMS:** Protected management console providing real-time CRUD operations over portfolio content, status flags, and incoming messages.
-- **Unified RESTful Backend:** Cleanly stratified architecture (Controllers, Middleware, Models, Routes, Services, Validators) delivering secure endpoints for both public consumers and the admin dashboard.
-- **Database & Data Integrity:** MongoDB schemas with Mongoose models, indexes, and data sanitization.
-- **Secure Authentication:** Single-admin JWT authentication delivered via encrypted, HTTP-only cookies with bcrypt password hashing and rate-limited endpoints.
-- **Media & Asset Management:** Integrated cloud media delivery using ImageKit for CDN asset delivery and responsive image optimization.
-- **Automated Messaging Pipeline:** Real-time email notifications powered by SMTP/Nodemailer with input validation and spam protection.
+A modern, full-stack portfolio platform and Content Management System (CMS) built to showcase software engineering projects, technical skills, education milestones, and services — paired with a protected Admin Console for real-time content and credential management.
 
 ---
 
-## 🛠️ Tech Stack
+## Key Architecture & Capabilities
 
-### Frontend
-- **Framework:** React 18+ with TypeScript
-- **Bundler:** Vite
-- **Styling:** Tailwind CSS (Custom Blue `#2563EB` & Slate palette)
-- **Icons:** Lucide React
-- **Routing:** React Router DOM
-- **Animations:** Framer Motion (respects `prefers-reduced-motion`)
-- **Data Fetching:** TanStack Query & Axios
-- **Typography:** Inter
-
-### Backend
-- **Runtime:** Node.js (`v24+`)
-- **Server:** Express.js with TypeScript
-- **Database:** MongoDB & Mongoose ORM
-- **Authentication:** JWT with secure HTTP-only cookies, password hashing with bcrypt
-- **Security:** Helmet, CORS allowlist, Express Rate Limit, Mongo sanitize
-- **Media Management:** ImageKit SDK
-- **Email Delivery:** Nodemailer (SMTP)
+- **Responsive Public Portfolio:** Clean single-page showcase with dark/light theme support, smooth section navigation, interactive project detail views, and a contact inquiry form.
+- **Full Administrative CMS (`/admin`):** Manage **Projects** (with ordering, featured/published flags, and ImageKit uploads), **Skills**, **Education**, **Services**, **Messages**, and **Profile/SEO Settings** in real time.
+- **Dynamic Hero & About Image CMS:** Update hero and about photos directly from Admin Settings with automatic reflection on the live site.
+- **Account Security Tab:** Update Admin login email and password securely in-app (`PUT /api/auth/credentials`).
+- **RESTful Backend:** Express + TypeScript API with Zod/express-validator validation, rate limiting, Helmet, CORS allowlist, and JWT + HttpOnly cookie auth.
+- **Cloud Media & Email:** ImageKit CDN for responsive image delivery (`srcSet`) and Nodemailer SMTP for contact notifications.
 
 ---
 
-## 📁 Repository Structure
+## Tech Stack
+
+### Frontend (`frontend/`)
+- **Framework:** React 18+ with TypeScript & Vite
+- **Styling & UI:** Tailwind CSS, Lucide React, Framer Motion
+- **Data & Routing:** TanStack Query, Axios, React Router DOM
+
+### Backend (`backend/`)
+- **Runtime & API:** Node.js, Express.js with TypeScript
+- **Database:** MongoDB Atlas with Mongoose ODM
+- **Security:** JWT + HttpOnly cookies, bcrypt, Helmet, Express Rate Limit, CORS
+- **Media & Mail:** ImageKit SDK, Nodemailer
+- **Hosting:** Netlify (Frontend) & Vercel (Backend API)
+
+---
+
+## Repository Structure
 
 ```text
 portfolio/
-├── frontend/                     # React + TypeScript + Vite frontend
+├── frontend/                     # React + TypeScript + Vite SPA
 │   └── src/
-│       ├── assets/               # Static assets & graphics
-│       ├── components/           # Component library
-│       │   ├── layout/           # Navbar, Footer, Sidebar, Layout wrappers
-│       │   ├── home/             # Hero and intro sections
-│       │   ├── about/            # Two-column about section & CV download
-│       │   ├── skills/           # Categorized skills presentation
-│       │   ├── projects/         # Project showcase & detail modals/cards
-│       │   ├── education/        # Chronological education timeline
-│       │   ├── services/         # Services offered cards
-│       │   ├── contact/          # Clean contact form
-│       │   └── ui/               # Reusable buttons, inputs, modals, toasts
-│       ├── pages/                # Public and Admin route views
-│       ├── layouts/              # Main public & Admin dashboard layouts
-│       ├── hooks/                # Custom React hooks
-│       ├── services/             # Axios API client integrations
-│       ├── context/              # AuthContext, ThemeContext
-│       ├── types/                # TypeScript shared interfaces
-│       ├── utils/                # Helpers & formatters
-│       └── constants/            # Site metadata & navigation links
-│
-├── backend/                      # Express + TypeScript backend API
-│   ├── .env.example              # Environment variables template
+│       ├── components/           # Home, About, Skills, Projects, Education, Services, Contact
+│       ├── pages/                # Public routes + Admin CMS pages
+│       ├── layouts/              # Public & Admin layouts
+│       ├── services/             # Typed Axios API client
+│       ├── context/              # AuthContext & ThemeContext
+│       └── utils/                # Responsive ImageKit helpers
+├── backend/                      # Express + TypeScript REST API
 │   └── src/
-│       ├── config/               # DB, ImageKit, Mailer, and environment config
-│       ├── controllers/          # Request handler functions
-│       ├── middleware/           # Auth, error handling, validation, rate limiting
-│       ├── models/               # Mongoose schemas & indexes
-│       ├── routes/               # API route definitions (public & admin)
-│       ├── services/             # Business logic & 3rd-party integrations
-│       ├── validators/           # Zod / express-validator schemas
-│       ├── utils/                # Token generation, password helpers, response utils
-│       ├── types/                # Backend TypeScript types
-│       ├── app.ts                # Express application setup
-│       └── server.ts             # Server entry point & DB connection
-│
-├── PROJECT_STATUS.md             # Development phase tracker & handoff log
-├── README.md                     # Project documentation
-└── .gitignore                    # Git ignore rules
+│       ├── config/               # MongoDB, ImageKit, Mailer, environment config
+│       ├── controllers/          # Auth, Profile, Projects, Skills, Education, Services, Messages
+│       ├── middleware/           # Auth guard, error handler, validation, rate limiter
+│       ├── models/               # Mongoose schemas
+│       └── routes/               # Public & Admin API routes
+├── PROJECT_STATUS.md             # Development log
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started Locally
 
-### 1. Prerequisites
-- **Node.js:** `v20.x` or `v24.x`
-- **npm:** `v10.x` or `v11.x`
-- **MongoDB:** Local MongoDB instance or MongoDB Atlas cluster
+### Prerequisites
+- Node.js v20+
+- npm v10+
+- MongoDB Atlas URI or local MongoDB instance
 
-### 2. Backend Setup
+### 1. Backend Setup
 ```bash
 cd backend
 cp .env.example .env
@@ -104,34 +74,32 @@ npm install
 npm run dev
 ```
 
-Key environment configurations defined in `backend/.env.example`:
-- `DATABASE_URL`: Connection string to MongoDB.
-- `JWT_SECRET`: Secret key for signing admin authentication tokens.
-- `COOKIE_SECRET`: Secret key for secure cookie signing.
-- `IMAGEKIT_*`: Credentials for ImageKit media uploads.
-- `SMTP_*`: SMTP email settings for contact message notifications.
+Key environment variables in `backend/.env`:
+- `DATABASE_URL` — MongoDB connection string
+- `JWT_SECRET` & `COOKIE_SECRET` — Token signing secrets
+- `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`, `IMAGEKIT_URL_ENDPOINT` — ImageKit credentials
+- `SMTP_*` — Email notification settings
 
-### 3. Frontend Setup
+### 2. Frontend Setup
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
----
+### 3. Production Build
+```bash
+# Backend
+cd backend && npm run build
 
-## 🔒 Security Principles
-- **Protected Backend Routes:** Strict authentication middleware; never relies solely on frontend route guards.
-- **Secure Cookies:** HTTP-only, SameSite configured, HTTPS secure cookies in production.
-- **Zero Secrets in Git:** Strict `.gitignore` policy and environment variable configuration.
-- **Rate Limiting & Spam Protection:** Protection on message submissions and authentication routes against brute-force attacks.
-
----
-
-## 📋 Project Status & Roadmap
-All real-time development phases, active tasks, verification records, and handoffs are tracked in **[PROJECT_STATUS.md](./PROJECT_STATUS.md)**.
+# Frontend
+cd frontend && npm run build
+```
 
 ---
 
-## 📄 License
-Private & Personal Portfolio Application — All rights reserved.
+## Author
+
+- **Abdalle Hussein** — Full-Stack Developer
+- Live Portfolio: [https://abdalle-portfolio.netlify.app](https://abdalle-portfolio.netlify.app)
+- GitHub: [@Abdalle13](https://github.com/Abdalle13)
